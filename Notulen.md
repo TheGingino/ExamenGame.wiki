@@ -1,0 +1,1 @@
+De Standups en Standdowns, Sprint Reviews en Retrospectives komen hier
