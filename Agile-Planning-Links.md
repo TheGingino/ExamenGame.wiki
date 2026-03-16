@@ -1,1 +1,1 @@
-Hier posten we de link van de Trello Board
+Hier posten we de link van de Trello Board en de Miro Board
