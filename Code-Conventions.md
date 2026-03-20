@@ -1,6 +1,8 @@
 # Variables 
 * Use camelCase for variables
 * Prefix underscores for private variables
+* Adding a Variable without a private or public will have the same prefix as private variables
+
 ## Examples
 ```
  private Image _clockTimer
