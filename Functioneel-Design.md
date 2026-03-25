@@ -22,7 +22,7 @@
 
 ---
 
-# 1. Grid System
+## 1. Grid System
 Het spel speelt zich af op een rechthoekig grid. Het grid heeft een vaste breedte, hoogte en celgrootte die samen de speelruimte bepalen. Elke cel op het grid kan een Tile bevatten.
 
 # 2. Tile Types
