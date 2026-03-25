@@ -4,7 +4,7 @@
 
 ## Inhoudsopgave
 
-1. [Grid System](#1-grid-system)
+1. [Grid System](# 1. Grid System)
 2. [Tile Types](#2-tile-types)
 3. [Tile Spawning](#3-tile-spawning)
 4. [Tile Swapping](#4-tile-swapping)
