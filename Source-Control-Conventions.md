@@ -3,6 +3,9 @@
 * De naam van Pull Request is de naam van de branch die je wilt mergen.
 * Beschrijf wat je hebt gedaan of gemaakt.
 
+## Merging tussen feature branches
+* Mergen tussen branches mag als beide personen van de branches het hebben afgestemd
+
 # Merge Conflicts
 * Als er merge errors zijn wordt er besproken welke branch we kiezen voor die file
 * Als er te veel errors zijn wordt hij afgekeurd en moeten de problemen opgelost worden.
