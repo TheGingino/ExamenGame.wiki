@@ -3,7 +3,7 @@ het Technisch Ontwerp
 ## Combat System
 **Author:** [Nikki van Wijngaarden]  
 **Created on:** 08-04-2026  
-**Last edited on:** 08-04-2026  
+**Last edited on:** 09-04-2026  
 **Last edited by:** [Nikki van Wijngaarden]  
 
 ---
@@ -99,4 +99,4 @@ The combat system is split into clear layers: **tile data** defines what a tile 
 ---
 
 ## Visual Sheet
-VISUAL SHEET
+![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
