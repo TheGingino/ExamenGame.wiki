@@ -1,5 +1,134 @@
 het Technisch Ontwerp
 
+# Match 3
+
+## GridSystem
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TD
+    A([Start]) --> B[CreateGrid\nSpawn Quad per cell]
+    B --> C[GetWorldPosition\nx,y → Vector2]
+    B --> D[GetTile\nOverlapBox → Tile]
+    B --> E[GetGridPosition\nworldPos → Vector2Int]
+    D --> F[LayerMask Tile\nPhysics-based lookup]
+```
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TD
+    A([Start]) --> B{PlayerPrefs.HasKey?}
+    B -->|yes| C[Load levelProgress\nGetInt saveKey]
+    B -->|no| D[Set targetFrameRate 60]
+    C --> E[UpdateLevelButtons\ni <= levelProgress → interactable]
+    D --> E
+    E --> F([UpdateLevelProgress\nlevelProgress++ → save → update])
+    E --> G([ResetProgress\nlevelProgress=0 → save → update])
+```
+
+## Tiles
+```mermaid
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Tile {
+        -TileSO tileData
+        -bool canBeSwapped
+        +TileSO _tileData
+        +SetType(TileSO) void
+        +DestroyTile() void
+        +Highlight() void
+    }
+    class TileSO {
+        +int HealAmount
+        +int DamageAmount
+        +int ShieldAmount
+        +int specialAttackAmount
+        +Sprite tileSprite
+        +TileType tileType
+        -OnEnable() void
+    }
+    class TileType {
+        <<enumeration>>
+        Normal
+        Heal
+        Shield
+        Damage
+        Special
+    }
+    Tile --> TileSO : has
+    TileSO --> TileType : uses
+```
+
+## Tile Spawning
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TD
+    A([Awake]) --> B[Wire GridSystem\nTileGravity · Transform]
+    C([Start]) --> D[SpawnInitialTiles\nfor every x,y]
+    D --> E[SpawnDirect x,y\nGetNonMatchingTile → Instantiate → Register]
+    E --> F[GetNonMatchingTile\nLoop until WouldMatch = false]
+    G([FillColumn col, count\ncalled by MatchTiles or Bomb]) --> H[Spawn above grid top\nstacked positions]
+    H --> I[EnqueueTile → TileGravity]
+```
+
+## Tile Swapping
+```mermaid
+---
+config:
+  layout: elk
+---
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> ClickFirstSelected : MouseDown hits tile
+    ClickFirstSelected --> ClickSecondSelected : MouseDown hits different tile
+    ClickSecondSelected --> Swapping : AreAdjacent = true
+    ClickSecondSelected --> Idle : AreAdjacent = false
+
+    Idle --> DragStarted : MouseDown / TouchBegan
+    DragStarted --> DragTargetFound : MouseHeld / TouchMoved
+    DragTargetFound --> Swapping : AreAdjacent = true
+
+    Swapping --> ValidSwap : HasMatches = true
+    Swapping --> InvalidSwap : HasMatches = false
+    ValidSwap --> Idle : TriggerMatchCheck · RegisterSwap
+    InvalidSwap --> Idle : Reverse animation · ResetSelection
+```
+
+## Tile Matching
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TD
+    A([CheckForMatches]) --> B[GetMatchingTiles\nScan horizontal + vertical triplets]
+    B --> C{matches.Count >= 3?}
+    C -->|no| Z([Done])
+    C -->|yes| D[ResolveMatches coroutine\nPause gravity]
+    D --> E[Tally per TileType\nHeal / Damage / Shield / Special]
+    E --> F[CombatMeter.Instance.Add]
+    F --> G[Destroy matched tiles]
+    G --> H[ApplyGravityContinuously]
+    H --> I[FillColumn per cleared column]
+    I --> J[Resume gravity]
+    J --> A
+```
+
+## Tile Gravity
+
+
+
 ## Combat System
 **Author:** [Nikki van Wijngaarden]  
 **Created on:** 08-04-2026  
