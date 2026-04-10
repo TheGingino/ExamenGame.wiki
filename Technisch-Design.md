@@ -83,27 +83,7 @@ flowchart TD
 ```
 
 ## Tile Swapping
-```mermaid
----
-config:
-  layout: elk
----
-stateDiagram-v2
-    [*] --> Idle
-    Idle --> ClickFirstSelected : MouseDown hits tile
-    ClickFirstSelected --> ClickSecondSelected : MouseDown hits different tile
-    ClickSecondSelected --> Swapping : AreAdjacent = true
-    ClickSecondSelected --> Idle : AreAdjacent = false
 
-    Idle --> DragStarted : MouseDown / TouchBegan
-    DragStarted --> DragTargetFound : MouseHeld / TouchMoved
-    DragTargetFound --> Swapping : AreAdjacent = true
-
-    Swapping --> ValidSwap : HasMatches = true
-    Swapping --> InvalidSwap : HasMatches = false
-    ValidSwap --> Idle : TriggerMatchCheck · RegisterSwap
-    InvalidSwap --> Idle : Reverse animation · ResetSelection
-```
 
 ## Tile Matching
 ```mermaid
