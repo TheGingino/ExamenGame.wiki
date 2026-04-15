@@ -106,19 +106,19 @@ flowchart TD
 ```
 
 ## Tile Gravity
-
+---
 
 
 ## Combat System
 **Author:** [Nikki van Wijngaarden]  
 **Created on:** 08-04-2026  
-**Last edited on:** 09-04-2026  
+**Last edited on:** 13-04-2026  
 **Last edited by:** [Nikki van Wijngaarden]  
 
 ---
 
 ## Introduction
-In our match-3 game, every tile the player matches represents a combat action. Matching tiles of a specific type fills a corresponding meter. Once that meter is full, the player gains a charge which can be used to execute an ability. This system connects the match-3 gameplay directly to the combat loop.
+In our match 3 game, We have 5 tiles 4 of the tiles represents a combat action. Matching tiles of a specific type fills a corresponding meter. Once that meter is full, the player gains a charge which can be used to execute an ability. This system ties the match 3 gameplay directly in to the combat loop.
 
 ---
 
@@ -131,9 +131,7 @@ Each tile in the playing field is defined by a `TileSO` ScriptableObject. This c
 - **SpecialAmount** — how much the special meter fills
 
 The `TileType` enum defines which meter the tile belongs to:
-Normal, Heal, Shield, Damage, Special
-
-This makes it easy to add new tile types in the future by simply creating a new ScriptableObject and extending the enum.
+Heal, Shield, Damage, Special and then we have the normal type tiles those tiles are filler tiles. The filler tiles are there to make the game a little bit more diffecult and to make sure you cant always match abiltie tiles.
 
 ---
 
@@ -142,9 +140,9 @@ The `CombatMeter` is a singleton that manages four separate meters, one per tile
 
 Each meter works as follows:
 
-1. Tiles are matched → `Add()` is called → the meter fills up
+1. Tiles are matched → adds the values of the tiles together → the meter fills up
 2. Meter reaches its max value (default: 100) → meter resets to 0 → **charge +1**
-3. An `OnChargeGained` event fires so other systems like the UI can react
+3. An `OnChargeGained` event fires so other systems like the UI can react to it
 
 **Charge limits per type:**
 
@@ -156,6 +154,8 @@ Each meter works as follows:
 | Special | 1           | No — permanently locked after use |
 
 If a meter is already at max charges, it stops filling. This prevents overflow and wasted progress.
+
+All the values like the max charges, max value of the meters, and the tile values can be changed in the inspector to make balancing the game easier.
 
 ---
 
@@ -178,34 +178,41 @@ Each ability has a corresponding `AbilityButton` in the UI. The button listens t
 
 ---
 
-## System Flow
+## Ability Use Limit
+To prevent ability spamming, the `CombatMeter` tracks how many abilities the player has used per turn via `abilitiesUsedThisTurn`. This is capped by `maxAbilitiesPerTurn` (default: 3).
 
+Each turn the counter resets via `ResetAbilityUses()`, which is called by `TurnManager` at the start of every player turn.
+
+And just like in the tile data I made it easier for us to change the amount of abilties you can use per turn for balancing the game.
+
+---
+
+## System Flow
 ```mermaid
 flowchart TD
     A[Player matches tiles] --> B[MatchTiles collects tile values]
     B --> C[CombatMeter.Add TileType + amount]
     C --> D{Meter full?}
     D -- No --> E[Meter fills up further]
-    D -- Yes --> F[Meter resets to 0\nCharge +1]
+    D -- Yes --> F[Meter resets to 0 / Charge +1]
     F --> G{Max charges reached?}
-    G -- Yes --> H[Meter locked\nstops filling]
+    G -- Yes --> H[Meter locked / stops filling]
     G -- No --> I[OnChargeGained event fires]
     I --> J[AbilityButton becomes interactable]
     J --> K{Player clicks button}
     K -- No charges --> L[Nothing happens]
-    K -- Has charges --> M[UseCharge deducts charge]
-    M --> N{Ability type?}
-    N -- Heal --> O[PlayerHealth.TryHeal]
-    N -- Damage --> P[PlayerAttack.TryDoDamage]
-    N -- Shield --> Q[PlayerShield.TryGainShield]
-    N -- Special --> R[PlayerAttack.TrySpecialAttack\nPermanently locked after use]
+    K -- Has charges --> M{Ability limit reached?}
+    M -- Yes --> N[Button blocked / nothing happens]
+    M -- No --> O[UseCharge deducts charge + increments turn counter]
+    O --> P[OnAbilityLimitChanged fires]
+    P --> Q[AbilityCounterUI hides one dot]
+    O --> R{Ability type?}
+    R -- Heal --> S[PlayerHealth.Heal]
+    R -- Damage --> T[PlayerAttack.DoDamage]
+    R -- Shield --> U[PlayerShield.GainShield]
+    R -- Special --> V[PlayerAttack.SpecialAttack / permanently locked after use]
 ```
 ---
-
-## Conclusion
-The combat system is split into clear layers: **tile data** defines what a tile contributes, the **combat meter** tracks progress and manages charges, and the **ability buttons** bridge the meter to player actions. This keeps each part independent and easy to extend — adding a new ability type only requires a new `TileType`, a new `TileSO`, and hooking into the existing charge system.
-
----
-
 ## Visual Sheet
 ![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
+---
