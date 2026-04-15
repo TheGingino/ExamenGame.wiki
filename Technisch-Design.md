@@ -117,12 +117,12 @@ flowchart TD
 
 ---
 
-## Introduction
+### Introduction
 In our match 3 game, We have 5 tiles 4 of the tiles represents a combat action. Matching tiles of a specific type fills a corresponding meter. Once that meter is full, the player gains a charge which can be used to execute an ability. This system ties the match 3 gameplay directly in to the combat loop.
 
 ---
 
-## Tile Data
+### Tile Data
 Each tile in the playing field is defined by a `TileSO` ScriptableObject. This contains the tile's sprite, its type, and the combat values it contributes when matched:
 
 - **HealAmount** — how much the heal meter fills
@@ -135,7 +135,7 @@ Heal, Shield, Damage, Special and then we have the normal type tiles those tiles
 
 ---
 
-## Combat Meter
+### Combat Meter
 The `CombatMeter` is a singleton that manages four separate meters, one per tile type. When a match is made, `MatchTiles` collects the combat values of all matched tiles and sends the totals to the meter via `CombatMeter.Add(TileType, amount)`.
 
 Each meter works as follows:
@@ -159,7 +159,7 @@ All the values like the max charges, max value of the meters, and the tile value
 
 ---
 
-## Abilities
+### Abilities
 Each charge type corresponds to a player ability. Abilities are executed by calling `CombatMeter.UseCharge(TileType)`. This returns `true` if a charge was available and deducts it, or `false` if not — in which case nothing happens.
 
 | Type    | Ability                        | Script          |
@@ -173,12 +173,12 @@ The Special ability is permanently locked after being used once. Even if the pla
 
 ---
 
-## Ability Buttons
+### Ability Buttons
 Each ability has a corresponding `AbilityButton` in the UI. The button listens to the `OnChargeGained` event on the `CombatMeter`. When a charge is gained for its type, the button becomes interactable. When clicked it calls `UseCharge()` and executes the ability. If charges remain after use the button stays active, otherwise it deactivates until the next charge is gained.
 
 ---
 
-## Ability Use Limit
+### Ability Use Limit
 To prevent ability spamming, the `CombatMeter` tracks how many abilities the player has used per turn via `abilitiesUsedThisTurn`. This is capped by `maxAbilitiesPerTurn` (default: 3).
 
 Each turn the counter resets via `ResetAbilityUses()`, which is called by `TurnManager` at the start of every player turn.
@@ -187,7 +187,7 @@ And just like in the tile data I made it easier for us to change the amount of a
 
 ---
 
-## System Flow
+### System Flow
 ```mermaid
 flowchart TD
     A[Player matches tiles] --> B[MatchTiles collects tile values]
@@ -213,6 +213,6 @@ flowchart TD
     R -- Special --> V[PlayerAttack.SpecialAttack / permanently locked after use]
 ```
 ---
-## Visual Sheet
+### Visual Sheet
 ![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
 ---
