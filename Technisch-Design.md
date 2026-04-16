@@ -125,6 +125,9 @@ Zodra de Tiles inspawnen vallen ze naar hun positie op de grid. Het vallen is ge
 
 ---
 
+## Bomb PowerUp
+
+
 
 ## Combat System
 **Author:** [Nikki van Wijngaarden]  
@@ -233,3 +236,10 @@ flowchart TD
 ### Visual Sheet
 ![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
 ---
+
+
+## Save System
+
+## Level Creator
+
+## Audio
