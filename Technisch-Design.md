@@ -352,52 +352,29 @@ And just like in the tile data I made it easier for us to change the amount of a
 ### System Flow
 ```mermaid
 flowchart TD
-
-A[Update] --> B{Input allowed?}
-B -- No --> Z[Stop]
-B -- Yes --> C{Touch or Mouse}
-
-C --> D[Pointer Down]
-C --> E[Pointer Move]
-C --> F[Pointer Up]
-
-%% DOWN
-D --> G[Store selected tile]
-
-%% MOVE (DRAG)
-E --> H{Drag threshold reached?}
-H -- No --> Z
-H -- Yes --> I{Adjacent tile found?}
-I -- Yes --> J[Start Swap]
-I -- No --> Z
-
-%% UP (TAP)
-F --> K{Was dragging?}
-K -- Yes --> Z
-K -- No --> L[Handle Tap Swap]
-
-L --> M{Second tap + adjacent?}
-M -- Yes --> J
-M -- No --> Z
-
-%% SWAP FLOW
-J --> N[Animate Swap]
-N --> O[Update Grid]
-O --> P{Match found?}
-
-P -- No --> Q[Rollback Swap]
-P -- Yes --> R[Confirm Swap]
-
-Q --> S[Finish]
-R --> S
-
-S --> T[Trigger Match Check]
-T --> U{Valid swap?}
-U -- Yes --> V[Register Turn]
-U -- No --> Z
-
-V --> ZAttack / permanently locked after use]
+    A[Player matches tiles] --> B[MatchTiles collects tile values]
+    B --> C[CombatMeter.Add TileType + amount]
+    C --> D{Meter full?}
+    D -- No --> E[Meter fills up further]
+    D -- Yes --> F[Meter resets to 0 / Charge +1]
+    F --> G{Max charges reached?}
+    G -- Yes --> H[Meter locked / stops filling]
+    G -- No --> I[OnChargeGained event fires]
+    I --> J[AbilityButton becomes interactable]
+    J --> K{Player clicks button}
+    K -- No charges --> L[Nothing happens]
+    K -- Has charges --> M{Ability limit reached?}
+    M -- Yes --> N[Button blocked / nothing happens]
+    M -- No --> O[UseCharge deducts charge + increments turn counter]
+    O --> P[OnAbilityLimitChanged fires]
+    P --> Q[AbilityCounterUI hides one dot]
+    O --> R{Ability type?}
+    R -- Heal --> S[PlayerHealth.Heal]
+    R -- Damage --> T[PlayerAttack.DoDamage]
+    R -- Shield --> U[PlayerShield.GainShield]
+    R -- Special --> V[PlayerAttack.SpecialAttack / permanently locked after use]
 ```
+
 ---
 ### Visual Sheet
 ![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
