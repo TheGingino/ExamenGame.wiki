@@ -94,6 +94,148 @@ flowchart TD
 
 Hoe versie 1 en de start van de Tile Swapping was door met een IEnumerator tile 1 te klikken en dan tile 2 te klikken en dan verwisselen ze van plek. Als er dan geen match wordt gemaakt verwisselt hij terug van plek. om het mooi te maken heb ik een AnimateSwap toegevoegd die met Lerps te objecten beweegt met tijd. Er is ook een AreAdjacent bool functie die de afstand tussen a en b kijkt met een SwapDistanceThreshold om alleen boven je en naast je te kunnen swappen. de threshold staat op 1.25 omdat als het hoger is kan je diagonaal swappen en als het lager is accepteerd hij de tiles niet die naast je staat.
 
+---
+
+## NEW Swap Tiles
+**Author:** [Nikki van Wijngaarden]  
+**Created on:** 16-04-2026  
+**Last edited on:** 16-04-2026  
+**Last edited by:** [Nikki van Wijngaarden]  
+
+---
+
+### Introduction
+
+**SwapTiles** is the script that handles all player input for swapping tiles on the match 3 grid. The player can swap tiles in to ways: by dragging one tile into an neighbour tile, or by tapping two adjacent tiles in sequence.
+
+If a swap does not produce a valid match, it is automatically rolled back with an animation, giving the player clear visual feedback.
+
+The script communicates with:
+- `MatchTiles`
+- `GridSystem`
+- `TileGravity`
+- `TurnManager`
+
+---
+
+### Input Handling
+
+Every frame, `Update()` checks two things before doing anything: Is a swap already in progress (`_isSwapping`), and has input been disabled by another system (`_inputDisabled`)? If either is true, the method returns immediately.
+
+Touch input has always priority over mouse input. If any touches are active `HandleTouch()` runs with the first touch, Only if there are no touches does `HandleMouse()` run.
+
+| Method | Triggered when | What it does |
+|--------|--------------|-------------|
+| `OnPointerDown` | Finger/mouse pressed | Records the tile and screen position |
+| `OnPointerMove` | Finger/mouse moves | Checks drag threshold and adjacent tile |
+| `OnPointerUp` | Finger/mouse released | Triggers tap swap if no drag occurred |
+
+---
+
+### Shared Pointer State
+
+These fields are shared across pointer methods and reset after each gesture:
+
+| Field | Type | Purpose |
+|------|------|--------|
+| `_pointerTile` | GameObject | Tile initially pressed |
+| `_pointerDownPos` | Vector2 | Screen position at press |
+| `_dragStarted` | bool | True after exceeding drag threshold |
+| `_swapQueued` | bool | Prevents multiple swaps per gesture |
+
+---
+
+### Drag Swap
+
+While moving, `OnPointerMove` measures distance from `_pointerDownPos`. Once this exceeds `dragThreshold`, _dragStarted is set to true and drag mode is active for the rest of that gesture.
+
+from that point onwards, every frame checks whether the pointer is currently over a tile adjacent to the `_pointerTile`. Adjacency is determend by comparing the world space distance between the two tiles against `swapDistance` threshold(`swapDistanceThreshold`, default **1.1**). The moment an adjacent tile is found, `_swapQueued` is set to true and the coroutine starts.
+
+---
+
+### Tap Swap
+
+If the pointer is released without drag mode activated, `OnPointerUp` calls `HandleTapSwap()` with the originally pressed tile. The method follows a simple two-tap flow:
+
+- **First tap** → stored in `_firstClickTile`. Nothing tiles happens yet
+- **Second tap on the same tile** → deselects it by resetting `_firstClickTile` to null.
+- **Second tap on an adjacent tile** → starts `Swap` coroutine and clears the `_firstClickTile`.
+
+_firstClickTile is intentionally not reset on pointer-up. It persists between taps so the player can press, release, and then press again to complete the pair. It is only cleared when a swap fires or the same tile is tapped twice.
+
+---
+
+### Swap Coroutine
+
+Both drag and tap swap call the same Swap(tileA, tileB) coroutine. A coroutine runs across multiple frames, which is what makes the smooth animation possible. The coroutine runs through six steps in order:
+
+
+| Step | What happens |
+|------|------|
+|1. Lock input | _isSwapping = true. MatchTiles.SetSwappingState(true). No new swaps can start. |
+|2. Animate| AnimateSwap lerps both tiles to each other's positions over 0.2 seconds. | 
+|3. Update positions | Transform positions are snapped and the _TileGrid array in TileGravity is updated. |
+|4. Validate | MatchTiles.HasMatches() checks whether the new positions produce a match. |
+|5. Rollback | If no match: AnimateSwap plays in reverse, positions and grid are restored. |
+|6. Finish | FinishSwap() resets all state. TriggerMatchCheck() starts match resolution. If valid: TurnManager.RegisterSwap() is called. |
+
+If either tile is destroyed mid-animation (by another system of some sorts), null checks inside the coroutine allow it to call FinishSwap() and exit cleanly rather than crashing.
+
+---
+
+### System flow
+
+```mermaid
+flowchart TD
+
+A[Update] --> B{Input allowed?}
+B -- No --> Z[Stop]
+B -- Yes --> C{Touch or Mouse}
+
+C --> D[Pointer Down]
+C --> E[Pointer Move]
+C --> F[Pointer Up]
+
+%% DOWN
+D --> G[Store selected tile]
+
+%% MOVE (DRAG)
+E --> H{Drag threshold reached?}
+H -- No --> Z
+H -- Yes --> I{Adjacent tile found?}
+I -- Yes --> J[Start Swap]
+I -- No --> Z
+
+%% UP (TAP)
+F --> K{Was dragging?}
+K -- Yes --> Z
+K -- No --> L[Handle Tap Swap]
+
+L --> M{Second tap + adjacent?}
+M -- Yes --> J
+M -- No --> Z
+
+%% SWAP FLOW
+J --> N[Animate Swap]
+N --> O[Update Grid]
+O --> P{Match found?}
+
+P -- No --> Q[Rollback Swap]
+P -- Yes --> R[Confirm Swap]
+
+Q --> S[Finish]
+R --> S
+
+S --> T[Trigger Match Check]
+T --> U{Valid swap?}
+U -- Yes --> V[Register Turn]
+U -- No --> Z
+
+V --> Z
+```
+
+---
+
 ## Tile Matching
 
 Het was lastig om tiles te matchen en dan te laten Destroyen en het is  gedaan door een List<Vector2Int> functie maken die GetMatchingTile heet die met een Hashset<Vector2Int> de matches opslaat. Hij doet voor beide Horizontaal en Verticaal een For loop met beide de width en height om de tiles naast je op tiles op te slaan en als a,b en c de zelfde soort zijjn worden ze toegevoegd aan de list. in de CheckForMatches pakt hij de matches en checkt of the count hoger of gelijk is aan 3 en als dat zo is verwijderd hij die tiles en spawnt nieuwe in en als er geen matches gemaakt kunnen worden verwijdert hij de grid. Matchende tiles worden verwijdert door gebruik te maken van een Dictionary en slaat daar de positie op van elke gematchte tile en die Destroyt hij dan. Na de Gravity en wachttijd spawnt hij nieuwe tiles gebaseerd op de hoeveelheid per column die verwijdert is. Het pakt ook de matches en checkt de tiledata om dat toe te voegen aan de Combat Meter.
@@ -210,27 +352,51 @@ And just like in the tile data I made it easier for us to change the amount of a
 ### System Flow
 ```mermaid
 flowchart TD
-    A[Player matches tiles] --> B[MatchTiles collects tile values]
-    B --> C[CombatMeter.Add TileType + amount]
-    C --> D{Meter full?}
-    D -- No --> E[Meter fills up further]
-    D -- Yes --> F[Meter resets to 0 / Charge +1]
-    F --> G{Max charges reached?}
-    G -- Yes --> H[Meter locked / stops filling]
-    G -- No --> I[OnChargeGained event fires]
-    I --> J[AbilityButton becomes interactable]
-    J --> K{Player clicks button}
-    K -- No charges --> L[Nothing happens]
-    K -- Has charges --> M{Ability limit reached?}
-    M -- Yes --> N[Button blocked / nothing happens]
-    M -- No --> O[UseCharge deducts charge + increments turn counter]
-    O --> P[OnAbilityLimitChanged fires]
-    P --> Q[AbilityCounterUI hides one dot]
-    O --> R{Ability type?}
-    R -- Heal --> S[PlayerHealth.Heal]
-    R -- Damage --> T[PlayerAttack.DoDamage]
-    R -- Shield --> U[PlayerShield.GainShield]
-    R -- Special --> V[PlayerAttack.SpecialAttack / permanently locked after use]
+
+A[Update] --> B{Input allowed?}
+B -- No --> Z[Stop]
+B -- Yes --> C{Touch or Mouse}
+
+C --> D[Pointer Down]
+C --> E[Pointer Move]
+C --> F[Pointer Up]
+
+%% DOWN
+D --> G[Store selected tile]
+
+%% MOVE (DRAG)
+E --> H{Drag threshold reached?}
+H -- No --> Z
+H -- Yes --> I{Adjacent tile found?}
+I -- Yes --> J[Start Swap]
+I -- No --> Z
+
+%% UP (TAP)
+F --> K{Was dragging?}
+K -- Yes --> Z
+K -- No --> L[Handle Tap Swap]
+
+L --> M{Second tap + adjacent?}
+M -- Yes --> J
+M -- No --> Z
+
+%% SWAP FLOW
+J --> N[Animate Swap]
+N --> O[Update Grid]
+O --> P{Match found?}
+
+P -- No --> Q[Rollback Swap]
+P -- Yes --> R[Confirm Swap]
+
+Q --> S[Finish]
+R --> S
+
+S --> T[Trigger Match Check]
+T --> U{Valid swap?}
+U -- Yes --> V[Register Turn]
+U -- No --> Z
+
+V --> ZAttack / permanently locked after use]
 ```
 ---
 ### Visual Sheet
