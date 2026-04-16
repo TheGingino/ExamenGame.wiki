@@ -3,6 +3,8 @@ het Technisch Ontwerp
 # Match 3
 
 ## GridSystem
+
+Om de grid te maken heb ik een Width en Height variabel gemaakt die de grootte bepaald en een CellSize variable of de grid te vergroten of verkleinen zonder de ander aan te passen. Er is een GetWorldPosition functie die de locatie van de grid kan aanpassen. Er was een probleem met dat de grid te hoog werd geinstantiate dus ik heb een gridOffset toegevoegd aan de height waarde in de GetWorldPosition die de grid omlaag of omhoog kan zetten.
 ```mermaid
 ---
 config:
@@ -32,6 +34,9 @@ flowchart TD
 ```
 
 ## Tiles
+
+De Tiles zijn wat gebruikt wordt in het Match3 systeem, de tiles zijn wat je kan swappen en kapot maken om te winnen. Hij pakt de TileData om zn texture te geven en de andere waardes om de Abilities eraan te plakken. Hier wordt alleen een Background gezet die kan varieren van een aantal soorten door gebruik te maken van een Random.Range tussen 0 en de array size.
+
 ```mermaid
 ---
 config:
@@ -68,6 +73,9 @@ classDiagram
 ```
 
 ## Tile Spawning
+
+Om de tiles te spawnen moest ik een link leggen met het GridSystem script om de width en height te pakken en met een For loop laat ik op elk punt een tile spawnen. Het enige waar een probleem in zat is dat er matches werden gemaakt tijdens de Initial Spawn van de tiles en hoe ik dat heb opgelost is door een WouldMatch simulatie te maken en die toe te voegen in de GetNonMatchingTile functie waar attempts worden gemaakt om te spawnen en de gekozen tiles worden doorgestuurd naar de Spawn Functies.
+
 ```mermaid
 ---
 config:
@@ -84,8 +92,11 @@ flowchart TD
 
 ## Tile Swapping
 
+Hoe versie 1 en de start van de Tile Swapping was door met een IEnumerator tile 1 te klikken en dan tile 2 te klikken en dan verwisselen ze van plek. Als er dan geen match wordt gemaakt verwisselt hij terug van plek. om het mooi te maken heb ik een AnimateSwap toegevoegd die met Lerps te objecten beweegt met tijd. Er is ook een AreAdjacent bool functie die de afstand tussen a en b kijkt met een SwapDistanceThreshold om alleen boven je en naast je te kunnen swappen. de threshold staat op 1.25 omdat als het hoger is kan je diagonaal swappen en als het lager is accepteerd hij de tiles niet die naast je staat.
 
 ## Tile Matching
+
+Het was lastig om tiles te matchen en dan te laten Destroyen en het is  gedaan door een List<Vector2Int> functie maken die GetMatchingTile heet die met een Hashset<Vector2Int> de matches opslaat. Hij doet voor beide Horizontaal en Verticaal een For loop met beide de width en height om de tiles naast je op tiles op te slaan en als a,b en c de zelfde soort zijjn worden ze toegevoegd aan de list. in de CheckForMatches pakt hij de matches en checkt of the count hoger of gelijk is aan 3 en als dat zo is verwijderd hij die tiles en spawnt nieuwe in en als er geen matches gemaakt kunnen worden verwijdert hij de grid. De deadlock is wat dat heeft gedaan en dat heb ik gedaan door te simuleren met de tiles er omheen en als niks gedaan kan worden verwijdert hij alles en Instantiate nieuwe tiles in. Matchende tiles worden verwijdert door gebruik te maken van een Dictionary en slaat daar de positie op van elke gematchte tile en die Destroyt hij dan. Na de Gravity en wachttijd spawnt hij nieuwe tiles gebaseerd op de hoeveelheid per column die verwijdert is. Het pakt ook de matches en checkt de tiledata om dat toe te voegen aan de Combat Meter.
 ```mermaid
 ---
 config:
@@ -106,6 +117,9 @@ flowchart TD
 ```
 
 ## Tile Gravity
+
+Zodra de Tiles inspawnen vallen ze naar hun positie op de grid. Het vallen is gedaan door de grid te gebruiken en met een For loop de tiles te laten vallen maar de height heeft een -1 om te zorgen dat ze niet te hoog spawnen. Het checkt ook of er wat boven zit en laat die dan ook valle en breakt erna. De tiles die niet bewegen worden ook opgeslagen voor wanneer er iets onder de tiles breekt dat ze ook naar beneden vallen naar hun nieuwe positie. De fall wordt geanimeerd met een IEnumator die een Start en End positie pakken die hij in een While gebruikt die de duration pakt om hem in gedurende de duration te laten bewegen naar het eindpunt. De PurgeDestroyedTiles is om ze uit de Pending Gravity List te halen
+
 ---
 
 
