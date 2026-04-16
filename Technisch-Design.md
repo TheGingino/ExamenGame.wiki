@@ -405,6 +405,7 @@ V --> ZAttack / permanently locked after use]
 
 
 ## Save System
+The Save System is for remembering at what level you ended at and to unlock the next level. after each level the count goes up by 1 to have it go up as you keep finishing levels.
 
 ## Level Creator
 
