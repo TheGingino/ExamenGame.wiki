@@ -18,21 +18,6 @@ flowchart TD
     D --> F[LayerMask Tile\nPhysics-based lookup]
 ```
 
-```mermaid
----
-config:
-  layout: elk
----
-flowchart TD
-    A([Start]) --> B{PlayerPrefs.HasKey?}
-    B -->|yes| C[Load levelProgress\nGetInt saveKey]
-    B -->|no| D[Set targetFrameRate 60]
-    C --> E[UpdateLevelButtons\ni <= levelProgress → interactable]
-    D --> E
-    E --> F([UpdateLevelProgress\nlevelProgress++ → save → update])
-    E --> G([ResetProgress\nlevelProgress=0 → save → update])
-```
-
 ## Tiles
 
 De Tiles zijn wat gebruikt wordt in het Match3 systeem, de tiles zijn wat je kan swappen en kapot maken om te winnen. Hij pakt de TileData om zn texture te geven en de andere waardes om de Abilities eraan te plakken. Hier wordt alleen een Background gezet die kan varieren van een aantal soorten door gebruik te maken van een Random.Range tussen 0 en de array size.
@@ -93,6 +78,50 @@ flowchart TD
 ## Tile Swapping
 
 Hoe versie 1 en de start van de Tile Swapping was door met een IEnumerator tile 1 te klikken en dan tile 2 te klikken en dan verwisselen ze van plek. Als er dan geen match wordt gemaakt verwisselt hij terug van plek. om het mooi te maken heb ik een AnimateSwap toegevoegd die met Lerps te objecten beweegt met tijd. Er is ook een AreAdjacent bool functie die de afstand tussen a en b kijkt met een SwapDistanceThreshold om alleen boven je en naast je te kunnen swappen. de threshold staat op 1.25 omdat als het hoger is kan je diagonaal swappen en als het lager is accepteerd hij de tiles niet die naast je staat.
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TD
+    A([Update called every frame]) --> B[HandleClickSwap]
+    A --> C[HandleDrag]
+
+    B --> B1{isSwapping or\ninputDisabled or\nisDragging?}
+    B1 -->|yes| B2([Skip])
+    B1 -->|no| B3{MouseButtonDown?}
+    B3 -->|no| B2
+    B3 -->|yes| B4[Raycast → get clicked tile]
+    B4 --> B5{firstTile == null?}
+    B5 -->|yes| B6[Set firstTile]
+    B5 -->|no| B7{secondTile == null\nand different tile?}
+    B7 -->|no| B2
+    B7 -->|yes| B8{AreAdjacent?}
+    B8 -->|no| B9[ResetSelection]
+    B8 -->|yes| B10[StartCoroutine Swap]
+
+    C --> C1{isSwapping or\ninputDisabled?}
+    C1 -->|yes| C2([Skip])
+    C1 -->|no| C3{Touch input?}
+    C3 -->|yes| C4[Handle TouchPhase\nBegan / Moved / Ended]
+    C3 -->|no| C5[Handle Mouse\nDown / Hold / Up]
+    C4 --> C6[TryBeginDrag or\nTryCompleteDrag]
+    C5 --> C6
+
+    C6 --> C7{AreAdjacent?}
+    C7 -->|no| C8([Wait])
+    C7 -->|yes| B10
+
+    B10 --> D[Animate swap visually\nLerp positions]
+    D --> E[Update _TileGrid]
+    E --> F{HasMatches?}
+    F -->|no| G[Reverse animation\nRestore grid]
+    G --> H[ResetSelection]
+    F -->|yes| I[TriggerMatchCheck\nRegisterSwap]
+    I --> H
+    H --> A
+```
 
 ---
 
