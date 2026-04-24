@@ -1,5 +1,8 @@
 De Notulen van het project: Sprint Planning, Sprint Refinement, Sprint Review, Retrospectives, Stand Ups en Stand Downs
 
+Stand Ups:
+
+Stand Downs:
 
 
 # Sprint Review:
@@ -72,4 +75,7 @@ Meer documentatie.
 Don't:
 Mensen afleiden door te veel te praten met anderen. 
 Zeggen dat we kunnen praten en werken te gelijk, dat is niet waar.
+
+# Sprint Refinement:
+
 
