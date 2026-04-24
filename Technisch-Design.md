@@ -126,20 +126,17 @@ flowchart TD
 ---
 
 ## NEW Swap Tiles
-**Author:** [Nikki van Wijngaarden]  
-**Created on:** 16-04-2026  
-**Last edited on:** 16-04-2026  
-**Last edited by:** [Nikki van Wijngaarden]  
+**Auteur:** [Nikki van Wijngaarden]
 
 ---
 
-### Introduction
+### Introductie
 
-**SwapTiles** is the script that handles all player input for swapping tiles on the match 3 grid. The player can swap tiles in to ways: by dragging one tile into an neighbour tile, or by tapping two adjacent tiles in sequence.
+**SwapTiles** is het script dat alle spelersinvoer voor het wisselen van tegels op het match 3 grid afhandelt. De speler kan tegels op twee manieren wisselen: door een tegel naar een aangrenzende tegel te slepen, of door twee aangrenzende tegels achter elkaar aan te tikken.
 
-If a swap does not produce a valid match, it is automatically rolled back with an animation, giving the player clear visual feedback.
+Als een wissel ongeldige match oplevert, wordt deze automatisch teruggedraaid met een animatie, zodat de speler duidelijke visuele feedback krijgt.
 
-The script communicates with:
+Het script communiceert met:
 - `MatchTiles`
 - `GridSystem`
 - `TileGravity`
@@ -149,66 +146,66 @@ The script communicates with:
 
 ### Input Handling
 
-Every frame, `Update()` checks two things before doing anything: Is a swap already in progress (`_isSwapping`), and has input been disabled by another system (`_inputDisabled`)? If either is true, the method returns immediately.
+Elk frame checkt de `Update()` twee dingen voordat er iets gebeurt: is er al een wissel bezig (`_isSwapping`), en is invoer uitgeschakeld door een ander systeem (`_inputDisabled`)? Als een van beide waar is, keert de methode onmiddellijk terug.
 
-Touch input has always priority over mouse input. If any touches are active `HandleTouch()` runs with the first touch, Only if there are no touches does `HandleMouse()` run.
+Aanraakinvoer heeft altijd prioriteit boven muisinvoer. Als er aanrakingen actief zijn, wordt `HandleTouch()` uitgevoerd met de eerste aanraking. Alleen als er geen aanrakingen zijn, wordt `HandleMouse()` uitgevoerd.
 
 | Method | Triggered when | What it does |
 |--------|--------------|-------------|
-| `OnPointerDown` | Finger/mouse pressed | Records the tile and screen position |
-| `OnPointerMove` | Finger/mouse moves | Checks drag threshold and adjacent tile |
-| `OnPointerUp` | Finger/mouse released | Triggers tap swap if no drag occurred |
+| `OnPointerDown` | Vinger/muis ingedrukt | Slaat de tegel en schermpositie op |
+| `OnPointerMove` | Vinger/muis beweegt | Controleert sleepdrempel en aangrenzende tegel |
+| `OnPointerUp` | Vinger/muis losgelaten | Activeert tikwissel als er niet gesleept is |
 
 ---
 
 ### Shared Pointer State
 
-These fields are shared across pointer methods and reset after each gesture:
+Deze velden worden gedeeld tussen pointerState en gereset na elk gebaar:
 
 | Field | Type | Purpose |
 |------|------|--------|
-| `_pointerTile` | GameObject | Tile initially pressed |
-| `_pointerDownPos` | Vector2 | Screen position at press |
-| `_dragStarted` | bool | True after exceeding drag threshold |
-| `_swapQueued` | bool | Prevents multiple swaps per gesture |
+| `_pointerTile` | GameObject | Tegel die initieel is ingedrukt |
+| `_pointerDownPos` | Vector2 | Schermpositie bij indrukken |
+| `_dragStarted` | bool | True na het overschrijden van de sleepdrempel |
+| `_swapQueued` | bool | Voorkomt meerdere wissels per gebaar |
 
 ---
 
 ### Drag Swap
 
-While moving, `OnPointerMove` measures distance from `_pointerDownPos`. Once this exceeds `dragThreshold`, _dragStarted is set to true and drag mode is active for the rest of that gesture.
+Tijdens het bewegen meet `OnPointerMove` de afstand vanaf `_pointerDownPos`. Zodra deze de `dragThreshold` overschrijdt, wordt `_dragStarted` op true gezet en is de sleepmodus actief voor de rest van dat gebaar.
 
-from that point onwards, every frame checks whether the pointer is currently over a tile adjacent to the `_pointerTile`. Adjacency is determend by comparing the world space distance between the two tiles against `swapDistance` threshold(`swapDistanceThreshold`, default **1.1**). The moment an adjacent tile is found, `_swapQueued` is set to true and the coroutine starts.
+Vanaf dat moment controleert elk frame of de aanwijzer zich boven een tegel bevindt die aangrenzend is aan de `_pointerTile`. Aangrenzendheid wordt bepaald door de wereldruimteafstand tussen de twee tegels te vergelijken met de `swapDistance`-drempel (`swapDistanceThreshold`, standaard **1.1**). Op het moment dat een aangrenzende tegel wordt gevonden, wordt `_swapQueued` op true gezet en start de coroutine.
 
 ---
 
 ### Tap Swap
 
-If the pointer is released without drag mode activated, `OnPointerUp` calls `HandleTapSwap()` with the originally pressed tile. The method follows a simple two-tap flow:
+Als de pointer wordt losgelaten zonder dat de sleepmodus is geactiveerd, roept `OnPointerUp` `HandleTapSwap()` aan met de oorspronkelijk ingedrukte tegel. De methode volgt een eenvoudige twee-tikstroom:
 
-- **First tap** → stored in `_firstClickTile`. Nothing tiles happens yet
-- **Second tap on the same tile** → deselects it by resetting `_firstClickTile` to null.
-- **Second tap on an adjacent tile** → starts `Swap` coroutine and clears the `_firstClickTile`.
+- **Eerste tik** → opgeslagen in `_firstClickTile`. Er gebeurt nog niets.
+- **Tweede tik op dezelfde tegel** → deselecteert deze door `_firstClickTile` op null te zetten.
+- **Tweede tik op een aangrenzende tegel** → start de `Swap`-coroutine en wist `_firstClickTile`.
 
-_firstClickTile is intentionally not reset on pointer-up. It persists between taps so the player can press, release, and then press again to complete the pair. It is only cleared when a swap fires or the same tile is tapped twice.
+`_firstClickTile` wordt bewust niet gereset bij het loslaten van de aanwijzer. Het blijft behouden tussen tikken zodat de speler kan indrukken, loslaten en dan opnieuw indrukken om het paar te voltooien. Het wordt alleen gewist wanneer een wissel plaatsvindt of dezelfde tegel twee keer wordt getikt.
 
 ---
 
 ### Swap Coroutine
 
-Both drag and tap swap call the same Swap(tileA, tileB) coroutine. A coroutine runs across multiple frames, which is what makes the smooth animation possible. The coroutine runs through six steps in order:
+Zowel drag als tapswap roepen dezelfde `Swap(tegelA, tegelB)` coroutine aan. Een coroutine loopt over meerdere frames, wat de vloeiende animatie mogelijk maakt. De coroutine doorloopt zes stappen in volgorde:
 
 
 | Step | What happens |
 |------|------|
-|1. Lock input | _isSwapping = true. MatchTiles.SetSwappingState(true). No new swaps can start. |
-|2. Animate| AnimateSwap lerps both tiles to each other's positions over 0.2 seconds. | 
-|3. Update positions | Transform positions are snapped and the _TileGrid array in TileGravity is updated. |
-|4. Validate | MatchTiles.HasMatches() checks whether the new positions produce a match. |
-|5. Rollback | If no match: AnimateSwap plays in reverse, positions and grid are restored. |
-|6. Finish | FinishSwap() resets all state. TriggerMatchCheck() starts match resolution. If valid: TurnManager.RegisterSwap() is called. |
+|1. Lock input | `_isSwapping = true`. `MatchTiles.SetSwappingState(true)`. Geen nieuwe wissels kunnen starten. |
+|2. Animate| `AnimateSwap` interpoleert beide tegels naar elkaars posities over 0,2 seconden. | 
+|3. Update positions | Transformatieposities worden vastgezet en de `_TileGrid` array in `TileGravity` wordt bijgewerkt. |
+|4. Validate | `MatchTiles.HasMatches()` controleert of de nieuwe posities een match opleveren. |
+|5. Rollback | Als er geen match is: `AnimateSwap` speelt in omgekeerde volgorde, posities en raster worden hersteld. |
+|6. Finish | `FinishSwap()` reset alle status. `TriggerMatchCheck()` start de matchafhandeling. Als geldig: `TurnManager.RegisterSwap()` wordt aangeroepen. |
 
-If either tile is destroyed mid-animation (by another system of some sorts), null checks inside the coroutine allow it to call FinishSwap() and exit cleanly rather than crashing.
+Als een van de tegels halverwege de animatie wordt vernietigd (door een ander systeem), zorgen null checks in de coroutine ervoor dat `FinishSwap()` wordt aangeroepen en de coroutine netjes afsluit zonder te crashen.
 
 ---
 
@@ -267,7 +264,7 @@ V --> Z
 
 ## Tile Matching
 
-Het was lastig om tiles te matchen en dan te laten Destroyen en het is  gedaan door een List<Vector2Int> functie maken die GetMatchingTile heet die met een Hashset<Vector2Int> de matches opslaat. Hij doet voor beide Horizontaal en Verticaal een For loop met beide de width en height om de tiles naast je op tiles op te slaan en als a,b en c de zelfde soort zijjn worden ze toegevoegd aan de list. in de CheckForMatches pakt hij de matches en checkt of the count hoger of gelijk is aan 3 en als dat zo is verwijderd hij die tiles en spawnt nieuwe in en als er geen matches gemaakt kunnen worden verwijdert hij de grid. Matchende tiles worden verwijdert door gebruik te maken van een Dictionary en slaat daar de positie op van elke gematchte tile en die Destroyt hij dan. Na de Gravity en wachttijd spawnt hij nieuwe tiles gebaseerd op de hoeveelheid per column die verwijdert is. Het pakt ook de matches en checkt de tiledata om dat toe te voegen aan de Combat Meter.
+Het was lastig om tiles te matchen en dan te laten Destroyen en het is gedaan door een List<Vector2Int> functie maken die GetMatchingTile heet die met een Hashset<Vector2Int> de matches opslaat. Hij doet voor beide Horizontaal en Verticaal een For loop met beide de width en height om de tiles naast je op tiles op te slaan en als a,b en c de zelfde soort zijjn worden ze toegevoegd aan de list. in de CheckForMatches pakt hij de matches en checkt of the count hoger of gelijk is aan 3 en als dat zo is verwijderd hij die tiles en spawnt nieuwe in en als er geen matches gemaakt kunnen worden verwijdert hij de grid. Matchende tiles worden verwijdert door gebruik te maken van een Dictionary en slaat daar de positie op van elke gematchte tile en die Destroyt hij dan. Na de Gravity en wachttijd spawnt hij nieuwe tiles gebaseerd op de hoeveelheid per column die verwijdert is. Het pakt ook de matches en checkt de tiledata om dat toe te voegen aan de Combat Meter.
 
 ### Deadlock
 De deadlock is wat dat de grid verwijdert als er geen mogelijke matches gemaakt kunnen worden. Dat doet hij door een match te simuleren tussen de posities van de tiles om zich heen en die bindt hij aan een bool met de matches.Count en dan switcht hij ze terug en dat resultaat returnt hij. Die functie wordt daarna gebruikt om Horizontaal en Verticaal te checken en als er iets is returnt hij true en zo niet dan returnt hij false. en als het false is wordt de grid verwijdert en dan Instantiate het nieuwe tiles
@@ -301,81 +298,76 @@ Zodra de Tiles inspawnen vallen ze naar hun positie op de grid. Het vallen is ge
 
 
 ## Combat System
-**Author:** [Nikki van Wijngaarden]  
-**Created on:** 08-04-2026  
-**Last edited on:** 15-04-2026  
-**Last edited by:** [Nikki van Wijngaarden]  
+**Auteur:** [Nikki van Wijngaarden]
 
 ---
 
-### Introduction
-In our match 3 game, We have 5 tiles 4 of the tiles represents a combat action. Matching tiles of a specific type fills a corresponding meter. Once that meter is full, the player gains a charge which can be used to execute an ability. This system ties the match 3 gameplay directly in to the combat loop.
+### Introductie
+In ons match 3 game hebben we 5 tegels 4 van de tegels stellen een gevechtsactie voor. Het matchen van tegels van een bepaald type vult een bijbehorende meter. Zodra die meter vol is, krijgt de speler een lading die gebruikt kan worden om een vaardigheid uit te voeren. Dit systeem koppelt de match 3 gameplay rechtstreeks aan de combatloop.
 
 ---
 
 ### Tile Data
-Each tile in the playing field is defined by a `TileSO` ScriptableObject. This contains the tile's sprite, its type, and the combat values it contributes when matched:
+Elke tegel op het speelveld wordt gedefinieerd door een `TileSO` ScriptableObject. Dit bevat de sprite van de tegel, het type en de gevechtswaarden die de tegel bijdraagt wanneer deze gematcht wordt:
 
 - **HealAmount** — how much the heal meter fills
 - **DamageAmount** — how much the damage meter fills
 - **ShieldAmount** — how much the shield meter fills
 - **SpecialAmount** — how much the special meter fills
 
-The `TileType` enum defines which meter the tile belongs to:
-Heal, Shield, Damage, Special and then we have the normal type tiles those tiles are filler tiles. The filler tiles are there to make the game a little bit more diffecult and to make sure you cant always match abiltie tiles.
+De `TileType` enum definieert bij welke meter de tegel hoort: Heal, Shield, Damage, Special, en dan zijn er de normale tegels. Deze tegels zijn vullingstegels. De vullingstegels zijn er om het spel iets moeilijker te maken en te zorgen dat je niet altijd vaardighedentegels kunt matchen.
 
 ---
 
 ### Combat Meter
-The `CombatMeter` is a singleton that manages four separate meters, one per tile type. When a match is made, `MatchTiles` collects the combat values of all matched tiles and sends the totals to the meter via `CombatMeter.Add(TileType, amount)`.
+De `CombatMeter` is een singleton die vier afzonderlijke meters beheert, één per tegeltype. Wanneer een match gemaakt wordt, verzamelt `MatchTiles` de gevechtswaarden van alle gematchte tegels en stuurt de totalen naar de meter via `CombatMeter.Add(TileType, hoeveelheid)`.
 
-Each meter works as follows:
+Elke meter werkt als volgt:
 
-1. Tiles are matched → adds the values of the tiles together → the meter fills up
-2. Meter reaches its max value (default: 100) → meter resets to 0 → **charge +1**
-3. An `OnChargeGained` event fires so other systems like the UI can react to it
+1. Tegels worden gematcht → de waarden van de tegels worden opgeteld → de meter vult op
+2. Meter bereikt zijn maximale waarde (standaard: 100) → meter reset naar 0 → **lading +1**
+3. Een `OnChargeGained` event wordt afgevuurd zodat andere systemen, zoals de UI, hierop kunnen reageren
 
 **Charge limits per type:**
 
 | Type    | Max Charges | Can refill after use? |
 |---------|-------------|----------------------|
-| Heal    | 5           | Yes                  |
-| Damage  | 5           | Yes                  |
-| Shield  | 5           | Yes                  |
-| Special | 1           | No — permanently locked after use |
+| Heal    | 3           | Ja                   |
+| Damage  | 3           | Ja                   |
+| Shield  | 3           | Ja                   |
+| Special | 1           | Nee — permanently locked after use |
 
-If a meter is already at max charges, it stops filling. This prevents overflow and wasted progress.
+Als een meter al op het maximum aantal charges zit, stopt deze met vullen. Dit voorkomt overloop en verspild voortgang.
 
-All the values like the max charges, max value of the meters, and the tile values can be changed in the inspector to make balancing the game easier.
+Alle waarden, zoals het maximum aantal charges, de maximale meterwaarde en de tegelwaarden, kunnen in de inspector worden aangepast om het balanceren van het spel eenvoudiger te maken.
 
 ---
 
 ### Abilities
-Each charge type corresponds to a player ability. Abilities are executed by calling `CombatMeter.UseCharge(TileType)`. This returns `true` if a charge was available and deducts it, or `false` if not — in which case nothing happens.
+Elk chargegstype komt overeen met een player ability. Abilties worden uitgevoerd door `CombatMeter.UseCharge(TileType)` aan te roepen. Dit geeft `true` terug als er een charge beschikbaar was en trekt deze af, of `false` als dat niet het geval gebeurt er niets.
 
-| Type    | Ability                        | Script          |
-|---------|--------------------------------|-----------------|
-| Heal    | Restore player HP              | `PlayerHealth`  |
-| Damage  | Deal damage to the enemy       | `PlayerAttack`  |
-| Shield  | Add shield HP to the player    | `PlayerShield`  |
-| Special | Powerful one-time attack       | `PlayerAttack`  |
+| Type    | Ability                                | Script          |
+|---------|----------------------------------------|-----------------|
+| Heal    | Herstel spelers HP                     | `PlayerHealth`  |
+| Damage  | Deal schade aan de vijand              | `PlayerAttack`  |
+| Shield  | Voeg schildpunten toe aan de speler    | `PlayerShield`  |
+| Special | Krachtige eenmalige aanval             | `PlayerAttack`  |
 
-The Special ability is permanently locked after being used once. Even if the player keeps matching Special tiles, the meter will no longer fill and the ability cannot be used again.
+De speciale vaardigheid is permanent vergrendeld nadat deze één keer is gebruikt. Zelfs als de speler speciale tiles blijft matchen, vult de meter niet meer en kan de vaardigheid niet opnieuw worden gebruikt.
 
 ---
 
 ### Ability Buttons
-Each ability has a corresponding `AbilityButton` in the UI. The button listens to the `OnChargeGained` event on the `CombatMeter`. When a charge is gained for its type, the button becomes interactable. When clicked it calls `UseCharge()` and executes the ability. If charges remain after use the button stays active, otherwise it deactivates until the next charge is gained.
+Elke ability heeft een bijbehorende `AbilityButton` in de UI. De knop luistert naar het `OnChargeGained` event op de `CombatMeter`. Wanneer een charge wordt verkregen voor het bijbehorende type, wordt de knop klikbaar. Bij klikken wordt `UseCharge()` aangeroepen en de ability uitgevoerd. Als er na gebruik nog charges over zijn, blijft de knop actief anders deactiveert hij totdat de volgende charge is verkregen.
 
 ---
 
 ### Ability Use Limit
-To prevent ability spamming, the `CombatMeter` tracks how many abilities the player has used per turn via `abilitiesUsedThisTurn`. This is capped by `maxAbilitiesPerTurn` (default: 3).
+Om het spammen van vaardigheden te voorkomen, houdt de `CombatMeter` via `abilitiesUsedThisTurn` bij hoeveel ability de speler per beurt heeft gebruikt. Dit wordt begrensd door `maxAbilitiesPerTurn` (standaard: 3).
 
-Each turn the counter resets via `ResetAbilityUses()`, which is called by `TurnManager` at the start of every player turn.
+Elke beurt wordt de teller gereset via `ResetAbilityUses()`, die door `TurnManager` wordt aangeroepen aan het begin van elke spelersbeurt.
 
-And just like in the tile data I made it easier for us to change the amount of abilties you can use per turn for balancing the game.
-
+Net als bij de tiledata heb ik het eenvoudig gemaakt om het maximale aantal vaardigheden per beurt aan te passen voor balancering van het spel.
 ---
 
 ### System Flow
