@@ -294,7 +294,9 @@ Zodra de Tiles inspawnen vallen ze naar hun positie op de grid. Het vallen is ge
 ---
 
 ## Bomb PowerUp
+De Bomb is bedoeld om een 3x3 gedeelte van de grid te breken als hij op de grid wordt gegooid. Dat werd gedaan om maar een stuk kapot te kunnen maken en niet het hele bord of een rij van de grid. Er was een probleem met het draggen van de Bomb, want hij wilde niet op de positie van je muis blijven, als UI element werkt het wel maar dan wilde hij niet interacten met de grid en om dat op te lossen heb ik de bomb een element in de wereld gemaakt en toen werkte het met de grid en met de muis door ook een gridoffset variabel erin te zetten.
 
+**Place VisualSheet here**
 
 
 ## Combat System
