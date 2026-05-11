@@ -403,25 +403,25 @@ flowchart TD
 ![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
 ---
 
-### Enemy Behaviour
+## Enemy Behaviour
 De speler moet de vijand verslaan om het level te winnen.
 
-## Enemy Attack
+### Enemy Attack
 Elke keer dat de speler 5 matches maakt, is het de beurt van de vijand. De vijand zal daarna de speler aanvallen. De schade die hij doet, verschilt per beurt.
 
-## Enemy Health
+### Enemy Health
 Wanneer de speler de vijand beschadigt, gaat de healthbar van de vijand omlaag. Er wordt ook gecontroleerd of de healthbar 0 heeft bereikt. Als dat zo is, wordt de winstate geactiveerd. Daarnaast worden animaties en geluidseffecten afgespeeld.
 
-### Player behaviour
+## Player behaviour
 De speler heeft meerdere abilities. Hier leggen we uit hoe deze allemaal in elkaar zitten.
 
-## Player Attack
+### Player Attack
 De speler kan de enemy aanvallen. De speler kan een standaard aanval uitvoeren of één keer een speciale aanval gebruiken. Dat werkt als volgt.
 
-## Player health
+### Player health
 De speler verliest health wanneer hij wordt aangevallen door de enemy. De speler kan echter health terugkrijgen door de heal ability te gebruiken. Dat werkt als volgt.
 
-## Player Shield
+### Player Shield
 De speler kan een shield ability gebruiken. Hierdoor kan de speler extra damage absorberen. Dat werkt als volgt.
 
 ## Save System
