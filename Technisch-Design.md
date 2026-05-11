@@ -409,14 +409,259 @@ De speler moet de vijand verslaan om het level te winnen.
 ### Enemy Attack
 Elke keer dat de speler 5 matches maakt, is het de beurt van de vijand. De vijand zal daarna de speler aanvallen. De schade die hij doet, verschilt per beurt.
 
+### Flowchart
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["Awake"]
+    B --> C["Find PlayerHealth"]
+
+    C --> D["DoDamage Called"]
+
+    D --> E["Start AttackRoutine Coroutine"]
+
+    E --> F["Generate Random Attack Index 1-3"]
+
+    F --> G["Trigger Attack Animation"]
+
+    G --> H["Play Attack SFX"]
+
+    H --> I["Wait 1 Second"]
+
+    I --> J["RollDamage"]
+
+    J --> K["Generate Random Number 0-99"]
+
+    K --> L{"Damage Roll Result"}
+
+    L -->|0-49| M["Damage = 1"]
+    L -->|50-74| N["Damage = 2"]
+    L -->|75-89| O["Damage = 3"]
+    L -->|90-99| P["Damage = 4"]
+
+    M --> Q["Debug Log Damage"]
+    N --> Q
+    O --> Q
+    P --> Q
+
+    Q --> R["PlayerHealth TakeDamage"]
+```
+### Class Diagram
+
+```mermaid
+classDiagram
+
+class EnemyAttack {
+    - PlayerHealth playerHealth
+    - bool enemyTurn
+    - Animator animator
+    - AudioSource attackSFX
+
+    + Awake()
+    + DoDamage()
+    + RollDamage()
+    + AttackRoutine()
+}
+
+class PlayerHealth {
+    + TakeDamage(int damage)
+}
+
+class Animator {
+    + SetTrigger(string triggerName)
+}
+
+class AudioSource {
+    + Play()
+}
+
+class Random {
+    + Range(int min, int max)
+}
+
+EnemyAttack --> PlayerHealth : damages player
+EnemyAttack --> Animator : triggers animations
+EnemyAttack --> AudioSource : plays audio
+EnemyAttack --> Random : generates values
+```
+
 ### Enemy Health
 Wanneer de speler de vijand beschadigt, gaat de healthbar van de vijand omlaag. Er wordt ook gecontroleerd of de healthbar 0 heeft bereikt. Als dat zo is, wordt de winstate geactiveerd. Daarnaast worden animaties en geluidseffecten afgespeeld.
+
+### Flowchart
+
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["Start"]
+
+    B --> C["Set Current Health = Max Health"]
+
+    C --> D["HealthBar SetMaxHealth"]
+
+    D --> E["Find GameEndManager"]
+
+    E --> F["TakeDamage Called"]
+
+    F --> G{"Current Health <= 0?"}
+
+    G -->|Yes| H["Return"]
+
+    G -->|No| I["Subtract Damage"]
+
+    I --> J["Clamp Health Minimum To 0"]
+
+    J --> K["Debug Log Current Health"]
+
+    K --> L["Update HealthBar"]
+
+    L --> M["CheckState"]
+
+    M --> N{"Current Health <= 0?"}
+
+    N -->|No| O["Continue Game"]
+
+    N -->|Yes| P["Trigger Boss_Death Animation"]
+
+    P --> Q["Start AudioEffect Coroutine"]
+
+    Q --> R["Debug Log Won"]
+
+    R --> S{"GameEndManager Exists?"}
+
+    S -->|No| T["End"]
+
+    S -->|Yes| U["Start WinAfterAnim Coroutine"]
+
+    U --> V["Wait 3 Seconds"]
+
+    V --> W["Trigger Win"]
+```
+
+### Class Diagram
+
+```mermaid
+classDiagram
+
+class EnemyHealth {
+    - int maxHealth
+    - int currentHealth
+    - Animator animator
+    - AudioSource deathSFX
+    - HealthBar healthBar
+    - GameEndManager gameEndManager
+
+    + Start()
+    + TakeDamage(int damage)
+    + CheckState()
+    + AudioEffect()
+    + WinAfterAnim()
+}
+
+class Animator {
+    + SetTrigger(string triggerName)
+}
+
+class AudioSource {
+    + Play()
+}
+
+class HealthBar {
+    + SetMaxHealth(int value)
+    + SetHealth(int value)
+}
+
+class GameEndManager {
+    + TriggerWin()
+}
+
+EnemyHealth --> Animator : triggers death animation
+EnemyHealth --> AudioSource : plays death sound
+EnemyHealth --> HealthBar : updates UI
+EnemyHealth --> GameEndManager : triggers win state
+```
 
 ## Player behaviour
 De speler heeft meerdere abilities. Hier leggen we uit hoe deze allemaal in elkaar zitten.
 
 ### Player Attack
 De speler kan de enemy aanvallen. De speler kan een standaard aanval uitvoeren of één keer een speciale aanval gebruiken. Dat werkt als volgt.
+
+### Flowchart
+
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["Awake"]
+
+    B --> C["Find EnemyHealth"]
+
+    C --> D{"Player Action"}
+
+    D -->|Normal Attack| E["DoDamage"]
+
+    E --> F["EnemyHealth TakeDamage attackDamage"]
+
+    F --> G{"Enemy Current Health > 0"}
+
+    G -->|Yes| H["Trigger Hit Small Animation"]
+
+    H --> I["Play hitSFX"]
+
+    I --> J["Debug Log Damage"]
+
+    G -->|No| J
+
+    D -->|Special Attack| K["SpecialAttack"]
+
+    K --> L["EnemyHealth TakeDamage specialAttackDamage"]
+
+    L --> M{"Enemy Current Health > 0"}
+
+    M -->|Yes| N["Trigger Hit Big Animation"]
+
+    N --> O["Play specialHitSFX"]
+
+    O --> P["Debug Log Special Damage"]
+
+    M -->|No| P
+```
+
+### Class Diagram
+
+```mermaid
+classDiagram
+
+class PlayerAttack {
+    - int _attackDamage
+    - int _specialAttackDamage
+    - Animator animator
+    - AudioSource hitSFX
+    - AudioSource specialHitSFX
+    - EnemyHealth enemyHealth
+
+    + Awake()
+    + DoDamage()
+    + SpecialAttack()
+}
+
+class EnemyHealth {
+    + int _currentHealth
+    + TakeDamage(int damage)
+}
+
+class Animator {
+    + SetTrigger(string triggerName)
+}
+
+class AudioSource {
+    + Play()
+}
+
+PlayerAttack --> EnemyHealth : damages enemy
+PlayerAttack --> Animator : triggers animation
+PlayerAttack --> AudioSource : plays audio
+```
 
 ### Player health
 De speler verliest health wanneer hij wordt aangevallen door de enemy. De speler kan echter health terugkrijgen door de heal ability te gebruiken. Dat werkt als volgt.
