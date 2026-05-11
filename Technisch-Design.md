@@ -847,47 +847,38 @@ flowchart TD
 ### Class Diagram
 
 ```mermaid
-flowchart TD
+classDiagram
 
-    A["Game Starts"] --> B["Start"]
+class PlayerShield {
+    + int shieldAmmount
 
-    B --> C["Set Shield Amount = 0"]
+    - int _shieldToAdd
+    - AudioSource shieldSFX
+    - HealthBar playerHealth
+    - TurnManager turnManager
 
-    C --> D{"Player Action"}
+    + Start()
+    + GainShield()
+    + TakeDamage(int damage)
+    + RemoveShieldVisual()
+}
 
-    D -->|Gain Shield| E["GainShield"]
+class AudioSource {
+    + Play()
+}
 
-    E --> F["Increase Shield Amount"]
+class HealthBar {
+    + ShowShieldVisual()
+    + HideShieldVisual()
+}
 
-    F --> G["Play Shield SFX"]
+class TurnManager {
+    + OnEnemyTurnStart
+}
 
-    G --> H["Debug Log Shield Amount"]
-
-    H --> I["Show Shield Visual"]
-
-    D -->|Take Damage| J["TakeDamage"]
-
-    J --> K["Calculate Absorbed Damage"]
-
-    K --> L["Reduce Shield Amount"]
-
-    L --> M["Debug Log Remaining Shield"]
-
-    M --> N{"Shield Amount <= 0"}
-
-    N -->|Yes| O["Hide Shield Visual"]
-
-    N -->|No| P["Keep Shield Visual"]
-
-    O --> Q["Return Remaining Damage"]
-
-    P --> Q
-
-    D -->|Enemy Turn Starts| R["RemoveShieldVisual"]
-
-    R --> S["Hide Shield Visual"]
-
-    S --> T["Remove Listener From Enemy Turn Event"]
+PlayerShield --> AudioSource : plays shield sound
+PlayerShield --> HealthBar : updates shield UI
+PlayerShield --> TurnManager : listens for enemy turn
 ```
 
 ## Save System
