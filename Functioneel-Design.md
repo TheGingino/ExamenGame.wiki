@@ -201,8 +201,7 @@ De Tiles vallen naar beneden als er onder die tiles een Match worden gemaakt en 
 
 ## 8. Turn Based Rounds
 
-Het spel verloopt in beurten. Per beurt heeft de speler vijf sets om zetten te doen en matches te maken. Na die vijf sets voert de vijand een aanval uit. De hoeveelheid schade die de vijand doet hangt af van of de Block Slider vol is. Daarna begint een nieuwe beurt.
-
+De game speelt zich in turns af waarin je in een round 5 moves heb om iets te doen binnen in je turn. Als de turn voorbij is. Is het de enemies beurt om aan te vallen. Alle progress die je maakt op abilities hou je vast wanneer de turn voorbij is zodat je met techniek moet spelen. Enemy damage is iets van randomized van 1 tot 5 damage. 
 
 ## 9. Enemy Boss
 
