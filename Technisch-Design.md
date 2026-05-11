@@ -669,6 +669,98 @@ De speler verliest health wanneer hij wordt aangevallen door de enemy. De speler
 ### Player Shield
 De speler kan een shield ability gebruiken. Hierdoor kan de speler extra damage absorberen. Dat werkt als volgt.
 
+### Flowchart
+
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["Start"]
+
+    B --> C["Set Shield Amount = 0"]
+
+    C --> D{"Player Action"}
+
+    D -->|Gain Shield| E["GainShield"]
+
+    E --> F["Increase Shield Amount"]
+
+    F --> G["Play Shield SFX"]
+
+    G --> H["Debug Log Shield Amount"]
+
+    H --> I["Show Shield Visual"]
+
+    D -->|Take Damage| J["TakeDamage"]
+
+    J --> K["Calculate Absorbed Damage"]
+
+    K --> L["Reduce Shield Amount"]
+
+    L --> M["Debug Log Remaining Shield"]
+
+    M --> N{"Shield Amount <= 0"}
+
+    N -->|Yes| O["Hide Shield Visual"]
+
+    N -->|No| P["Keep Shield Visual"]
+
+    O --> Q["Return Remaining Damage"]
+
+    P --> Q
+
+    D -->|Enemy Turn Starts| R["RemoveShieldVisual"]
+
+    R --> S["Hide Shield Visual"]
+
+    S --> T["Remove Listener From Enemy Turn Event"]
+```
+
+### Class Diagram
+
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["Start"]
+
+    B --> C["Set Shield Amount = 0"]
+
+    C --> D{"Player Action"}
+
+    D -->|Gain Shield| E["GainShield"]
+
+    E --> F["Increase Shield Amount"]
+
+    F --> G["Play Shield SFX"]
+
+    G --> H["Debug Log Shield Amount"]
+
+    H --> I["Show Shield Visual"]
+
+    D -->|Take Damage| J["TakeDamage"]
+
+    J --> K["Calculate Absorbed Damage"]
+
+    K --> L["Reduce Shield Amount"]
+
+    L --> M["Debug Log Remaining Shield"]
+
+    M --> N{"Shield Amount <= 0"}
+
+    N -->|Yes| O["Hide Shield Visual"]
+
+    N -->|No| P["Keep Shield Visual"]
+
+    O --> Q["Return Remaining Damage"]
+
+    P --> Q
+
+    D -->|Enemy Turn Starts| R["RemoveShieldVisual"]
+
+    R --> S["Hide Shield Visual"]
+
+    S --> T["Remove Listener From Enemy Turn Event"]
+```
+
 ## Save System
 The Save System is for remembering at what level you ended at and to unlock the next level. after each level the count goes up by 1 to have it go up as you keep finishing levels.
 
