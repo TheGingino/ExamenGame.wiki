@@ -887,3 +887,15 @@ The Save System is for remembering at what level you ended at and to unlock the 
 ## Level Creator
 
 ## Audio
+
+## Level Selection Screen
+The Level Selection Screen is very easy, Press on the level and it loads, Level that are locked don't load anything as you can Swipe up and down so you can Select different levels starting on one end and the final level being on the other end of the ship.
+
+## Turn Based System
+The Turn Based System is very straight forward. You get 5 moves you, that is the amount of moves can do in a turn and when do you all the moves a event triggers causing the Enemy to swing and attack.
+
+## Tutorial 
+The Tutorial is a Tutorial not a lot to explain about. Three buttons those being: Next, Previous and Skip. Next and previous to scroll through the tutorial and Skip to click it away instantly.
+
+## Win/Lose Conditions and screen
+The Win/Lose Condition checks every time someone attacks to see if it is lethal and if it isn't the animation plays out and the corresponding screen pops up. The loss Screen for losing and the Win screen for losing. On win or loss the game checks who lost and changes all text to correspond the answer. Winning having the button "Continue" And losing having the button "Retry" 
