@@ -188,6 +188,26 @@ De Tiles vallen naar beneden als er onder die tiles een Match worden gemaakt en 
 De game speelt zich in turns af waarin je in een round 5 moves heb om iets te doen binnen in je turn. Als de turn voorbij is. Is het de enemies beurt om aan te vallen. Alle progress die je maakt op abilities hou je vast wanneer de turn voorbij is zodat je met techniek moet spelen. Enemy damage is iets van randomized van 1 tot 5 damage. 
 
 ## 9. Combat System
+Het Combat System koppelt de Match 3 gameplay direct aan het gevechtssysteem. Door Tiles te matchen bouwt de speler charges op voor verschillende abilities. Deze abilities kunnen gebruikt worden om schade te doen, jezelf te healen of jezelf te beschermen tegen aanvallen van de vijand.
+
+Er zijn vier verschillende soorten combat Tiles die allemaal verbonden zijn aan een ability. Wanneer een speler een match maakt van een bepaald type Tile, wordt de bijbehorende meter opgeladen. Zodra deze meter vol is krijgt de speler een charge die gebruikt kan worden voor een ability.
+
+De speler kan meerdere charges tegelijk opslaan zodat abilities tactisch gebruikt kunnen worden tijdens een gevecht. De normale filler Tiles geven geen charges en zijn bedoeld om het spel moeilijker te maken zodat de speler niet constant abilities kan gebruiken.
+
+De abilities zijn:
+
+Attack > Doet damage aan de vijand
+Shield > Vermindert damage van een aanval
+Heal > Geeft health terug aan de speler
+Special > Een krachtige speciale aanval die meer damage doet
+
+Elke ability heeft een eigen knop in de HUD. Zodra een speler een charge heeft opgebouwd wordt de knop actief en kan de speler de ability gebruiken wanneer hij dat wilt. Wanneer alle charges op zijn moet de speler opnieuw matches maken om de ability weer beschikbaar te maken.
+
+De Special ability werkt anders dan de andere abilities. Deze ability kan maar één keer per gevecht gebruikt worden. Nadat de speler hem gebruikt heeft wordt hij permanent uitgeschakeld voor de rest van het gevecht. Hierdoor moet de speler goed nadenken over het juiste moment om hem te gebruiken.
+
+Om te voorkomen dat spelers abilities kunnen spammen zit er een limiet op hoeveel abilities gebruikt kunnen worden per beurt. De speler kan standaard maximaal drie abilities gebruiken tijdens één beurt. Zodra de volgende beurt begint wordt deze limiet weer gereset.
+
+Het Combat System zorgt ervoor dat iedere match belangrijk is en dat de speler constant keuzes moet maken tussen aanvallen, verdedigen, healen of sparen voor een sterkere aanval.
 
 ## 10. Enemy Boss
 
