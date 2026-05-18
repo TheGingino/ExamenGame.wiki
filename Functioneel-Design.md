@@ -2,24 +2,8 @@
 
 ---
 
-## Inhoudsopgave
-
-  - [Inhoudsopgave](#inhoudsopgave)
-  - [1. Grid System](#1-grid-system)
-  - [2. Tile Types](#2-tile-types)
-  - [3. Tile Spawning](#3-tile-spawning)
-  - [4. Tile Swapping](#4-tile-swapping)
-  - [5. Tile Match Check](#5-tile-match-check)
-  - [6. Deadlock System](#6-deadlock-system)
-  - [7. Turn Based Rounds](#7-turn-based-rounds)
-  - [8. Enemy Boss](#8-enemy-boss)
-  - [9. Tile PowerUp Slider](#9-tile-powerup-slider)
-  - [10. Screens](#10-screens)
-    - [Start Screen](#start-screen)
-    - [Level Selection Screen](#level-selection-screen)
-    - [Death Screen](#death-screen)
-    - [Win Screen](#win-screen)
-    - [Tutorial Screen *(optioneel)*](#tutorial-screen-optioneel)
+## Wat is onze Game
+Bio-Breach is een roguelike match 3 game die gemixt is met een TurnBased system die inspiratie heeft gehad van DeadCells voor de visuals en Slay The Spire voor de game mechanics. Je gebruikt de match 3 om charges op te bouwen om te kunnen aanvallen, healen of jezelf te shielden tegen een aanval van de vijand
 
 ---
 
