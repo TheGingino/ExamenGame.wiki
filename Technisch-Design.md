@@ -1,10 +1,13 @@
-het Technisch Ontwerp
-
 # Match 3
+
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/match3.gif" width="45%">
 
 ## GridSystem
 
-Om de grid te maken heb ik een Width en Height variabel gemaakt die de grootte bepaald en een CellSize variable of de grid te vergroten of verkleinen zonder de ander aan te passen. Er is een GetWorldPosition functie die de locatie van de grid kan aanpassen. Er was een probleem met dat de grid te hoog werd geinstantiate dus ik heb een gridOffset toegevoegd aan de height waarde in de GetWorldPosition die de grid omlaag of omhoog kan zetten.
+Om de grid te maken heb ik een Width en Height variabel gemaakt die de grootte bepaald en een CellSize variable of de grid te vergroten of verkleinen zonder de ander aan te passen. Er is een GetWorldPosition functie die de locatie van de grid kan aanpassen. Er was een probleem met dat de grid te hoog werd geinstantiate dus ik heb een gridOffset toegevoegd aan de height waarde in de GetWorldPosition die de grid omlaag of omhoog kan zetten. je hebt ook een offset voor de background image zodat hij perfect mee gaat met de grid.
+
+![Unity Inspector](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/GridSystem.png)
+
 ```mermaid
 ---
 config:
@@ -21,6 +24,8 @@ flowchart TD
 ## Tiles
 
 De Tiles zijn wat gebruikt wordt in het Match3 systeem, de tiles zijn wat je kan swappen en kapot maken om te winnen. Hij pakt de TileData om zn texture te geven en de andere waardes om de Abilities eraan te plakken. Hier wordt alleen een Background gezet die kan varieren van een aantal soorten door gebruik te maken van een Random.Range tussen 0 en de array size.
+
+![TileSO](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/TileSO.png)
 
 ```mermaid
 ---
@@ -60,6 +65,8 @@ classDiagram
 ## Tile Spawning
 
 Om de tiles te spawnen moest ik een link leggen met het GridSystem script om de width en height te pakken en met een For loop laat ik op elk punt een tile spawnen. Het enige waar een probleem in zat is dat er matches werden gemaakt tijdens de Initial Spawn van de tiles en hoe ik dat heb opgelost is door een WouldMatch simulatie te maken en die toe te voegen in de GetNonMatchingTile functie waar attempts worden gemaakt om te spawnen en de gekozen tiles worden doorgestuurd naar de Spawn Functies.
+
+![Tile Spawning](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/TileSpawning.png)
 
 ```mermaid
 ---
@@ -268,6 +275,9 @@ Het was lastig om tiles te matchen en dan te laten Destroyen en het is gedaan do
 
 ### Deadlock
 De deadlock is wat dat de grid verwijdert als er geen mogelijke matches gemaakt kunnen worden. Dat doet hij door een match te simuleren tussen de posities van de tiles om zich heen en die bindt hij aan een bool met de matches.Count en dan switcht hij ze terug en dat resultaat returnt hij. Die functie wordt daarna gebruikt om Horizontaal en Verticaal te checken en als er iets is returnt hij true en zo niet dan returnt hij false. en als het false is wordt de grid verwijdert en dan Instantiate het nieuwe tiles
+
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/Deadlock.gif" width="45%">
+
 ```mermaid
 ---
 config:
@@ -295,6 +305,8 @@ Zodra de Tiles inspawnen vallen ze naar hun positie op de grid. Het vallen is ge
 
 ## Bomb PowerUp
 De Bomb is bedoeld om een 3x3 gedeelte van de grid te breken als hij op de grid wordt gegooid. Dat werd gedaan om maar een stuk kapot te kunnen maken en niet het hele bord of een rij van de grid. Er was een probleem met het draggen van de Bomb, want hij wilde niet op de positie van je muis blijven, als UI element werkt het wel maar dan wilde hij niet interacten met de grid en om dat op te lossen heb ik de bomb een element in de wereld gemaakt en toen werkte het met de grid en met de muis door ook een gridoffset variabel erin te zetten.
+
+![BombPowerup](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/Bomb.gif)
 
 **Place VisualSheet here**
 
@@ -881,15 +893,20 @@ PlayerShield --> HealthBar : updates shield UI
 PlayerShield --> TurnManager : listens for enemy turn
 ```
 
-## Save System
-The Save System is for remembering at what level you ended at and to unlock the next level. after each level the count goes up by 1 to have it go up as you keep finishing levels.
+## Save Systeem
+De Save Systeem is een systeem dat bij houdt bij welk level je bent gebleven en wat hij doet is nadat elk level gehaald is doet hij de levelIndex omhoog en zet de volgende level knop als interactable, zodat je naar de volgende level kan gaan. Ik wist origineel niet hoe ik dat ging doen met dat de level knoppen 3d objecten werden, maar dat heb ik opgelost om ze de texture te veranderen en een bool erbij te maken waarbij het er anders uitziet als je er wel of niet op kan klikken.
 
 ## Level Creator
+De Level Creator zou een makkelijke manier zijn om sneller levels eruit te pompen, maar zo makkelijk ging het niet. Ik heb een Tool Window gemaakt in de Unity Editor om een Window te krijgen waar ik kan kiezen wat er in de level gaat. De scene wordt dan gemaakt in een Level folder en daarbij kan ik een naam geven en zeggen welke prefabs meegenomen worden aan de scene.
+
+![LevelCreatorWindow](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/LevelCreator.png)
 
 ## Audio
 
 ## Level Selection Screen
 The Level Selection Screen is very easy, Press on the level and it loads, Level that are locked don't load anything as you can Swipe up and down so you can Select different levels starting on one end and the final level being on the other end of the ship.
+
+![LevelUISwipe](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/LevelUISwipe.gif)
 
 ## Turn Based System
 The Turn Based System is very straight forward. You get 5 moves you, that is the amount of moves can do in a turn and when do you all the moves a event triggers causing the Enemy to swing and attack.
