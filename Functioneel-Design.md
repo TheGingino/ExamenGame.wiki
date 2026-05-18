@@ -194,13 +194,6 @@ Er zijn vier verschillende soorten combat Tiles die allemaal verbonden zijn aan 
 
 De speler kan meerdere charges tegelijk opslaan zodat abilities tactisch gebruikt kunnen worden tijdens een gevecht. De normale filler Tiles geven geen charges en zijn bedoeld om het spel moeilijker te maken zodat de speler niet constant abilities kan gebruiken.
 
-De abilities zijn:
-
-Attack > Doet damage aan de vijand
-Shield > Vermindert damage van een aanval
-Heal > Geeft health terug aan de speler
-Special > Een krachtige speciale aanval die meer damage doet
-
 Elke ability heeft een eigen knop in de HUD. Zodra een speler een charge heeft opgebouwd wordt de knop actief en kan de speler de ability gebruiken wanneer hij dat wilt. Wanneer alle charges op zijn moet de speler opnieuw matches maken om de ability weer beschikbaar te maken.
 
 De Special ability werkt anders dan de andere abilities. Deze ability kan maar één keer per gevecht gebruikt worden. Nadat de speler hem gebruikt heeft wordt hij permanent uitgeschakeld voor de rest van het gevecht. Hierdoor moet de speler goed nadenken over het juiste moment om hem te gebruiken.
