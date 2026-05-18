@@ -78,7 +78,7 @@ Zeggen dat we kunnen praten en werken te gelijk, dat is niet waar.
 
 # Sprint Refinement:
 ### Sprint 1
-
+Na feedback over dat het de grid niet veel kleine schermen zijn en dat de icons met de screen naar beneden vallen hebben we besloten om de grid 1 groot scherm te geven waar de Tile Iconen op staan die vallen en kapot gaan zodat het er visueel beter uitziet en de klant dat fijner zou vinden dan wat er daarvoor was. We hebben ook Ability Points toegevoegd waarbij je er 3 hebt per 5 rondes zodat je niet oneindig abilities kan gebruiken. 
 
 
 
