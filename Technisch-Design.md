@@ -382,6 +382,7 @@ Om het spammen van vaardigheden te voorkomen, houdt de `CombatMeter` via `abilit
 Elke beurt wordt de teller gereset via `ResetAbilityUses()`, die door `TurnManager` wordt aangeroepen aan het begin van elke spelersbeurt.
 
 Net als bij de tiledata heb ik het eenvoudig gemaakt om het maximale aantal vaardigheden per beurt aan te passen voor balancering van het spel.
+
 ---
 
 ### System Flow
