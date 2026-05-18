@@ -187,17 +187,19 @@ De Tiles vallen naar beneden als er onder die tiles een Match worden gemaakt en 
 
 De game speelt zich in turns af waarin je in een round 5 moves heb om iets te doen binnen in je turn. Als de turn voorbij is. Is het de enemies beurt om aan te vallen. Alle progress die je maakt op abilities hou je vast wanneer de turn voorbij is zodat je met techniek moet spelen. Enemy damage is iets van randomized van 1 tot 5 damage. 
 
-## 9. Enemy Boss
+## 9. Combat System
+
+## 10. Enemy Boss
 
 De vijand is een boss met een vaste set aan aanvallen. Elke beurt kiest de boss willekeurig één aanval uit zijn movepool. De schade van die aanval wordt beïnvloed door de Block Slider van de speler.
 
 
-## 10. Tile PowerUp Slider
+## 11. Tile PowerUp Slider
 
 De speler heeft een PowerUp Slider die oplaadt naarmate er matches worden gemaakt. Wanneer de slider vol is, kan de speler een speciale move activeren via een knop of slider in de HUD. De Block Slider werkt op dezelfde manier en vermindert de schade van de boss wanneer hij vol is.
 
 
-## 11. Screens
+## 12. Screens
 
 ### Start Screen
 Het eerste scherm dat de speler ziet. Bevat drie knoppen:
