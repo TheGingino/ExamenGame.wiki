@@ -296,6 +296,22 @@ flowchart TD
     I --> J[Resume gravity]
     J --> A
 ```
+### Ontwikkelingsproces 
+<Sup><sub>**Auteur:** [Nikki van Wijngaarden]</sub></sup>
+
+Het implementeren van de deadlock was één van de lastigste onderdelen van het project. De detectie zelf  het simuleren van mogelijke matches werkte relatief snel, maar het probleem zat in wat er daarna moest gebeuren: het correct verwijderen van het volledige bord en het opnieuw spawnen van tiles zonder dat er bugs ontstonden.
+
+Er waren meerdere problemen die tegelijk speelden. De deadlock triggerde wel maar het bord resetde niet goed, waardoor tiles op verkeerde posities bleven staan. Daarnaast spawenden nieuwe tiles achter de bestaande tiles in plaats van op de juiste gridposities, zoals te zien is in de gif hieronder. Dit zorgde er ook voor dat de grid de verkeerde tile data oppakte bij het swappen, waardoor swaps de foute tiles verwisselden of helemaal niet meer werkten.
+
+![Deadlock Kinda Working](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/DeadLock%20system%20kinda%20working.gif)
+
+In de gif is te zien dat de deadlock zichzelf al probeerde op te lossen  het bord werd gereset maar de nieuwe tiles spawenden op de verkeerde posities waardoor het systeem daarna vastliep.
+
+Omdat het maar niet wilde werken binnen het hoofdproject heb ik besloten om de deadlock in een apart testproject opnieuw op te bouwen, los van alle andere systemen. Zo kon ik precies zien wat er misging zonder dat andere scripts de boel beïnvloedden.
+
+![Eigen testproject](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/my%20try%20at%20everyting.gif)
+
+Na veel pogingen heb ik besloten om de deadlock tijdelijk te laten voor wat het was en verder te gaan met andere features. ik heb dit besloten zodat ik meerdere afgeronde systemen kon laten zien tijdens het examen in plaats van vast te blijven zitten op één onderdeel. De deadlock is uiteindelijk wel werkend geïmplementeerd door Gino Schaap in het hoofdproject.
 
 ## Tile Gravity
 
