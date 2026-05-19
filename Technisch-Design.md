@@ -324,10 +324,10 @@ In ons match 3 game hebben we 5 tegels 4 van de tegels stellen een gevechtsactie
 ### Tile Data
 Elke tegel op het speelveld wordt gedefinieerd door een `TileSO` ScriptableObject. Dit bevat de sprite van de tegel, het type en de gevechtswaarden die de tegel bijdraagt wanneer deze gematcht wordt:
 
-- **HealAmount** — how much the heal meter fills
-- **DamageAmount** — how much the damage meter fills
-- **ShieldAmount** — how much the shield meter fills
-- **SpecialAmount** — how much the special meter fills
+- **HealAmount**    how much the heal meter fills
+- **DamageAmount**  how much the damage meter fills
+- **ShieldAmount**  how much the shield meter fills
+- **SpecialAmount** how much the special meter fills
 
 De `TileType` enum definieert bij welke meter de tegel hoort: Heal, Shield, Damage, Special, en dan zijn er de normale tegels. Deze tegels zijn vullingstegels. De vullingstegels zijn er om het spel iets moeilijker te maken en te zorgen dat je niet altijd vaardighedentegels kunt matchen.
 
@@ -349,7 +349,7 @@ Elke meter werkt als volgt:
 | Heal    | 3           | Ja                   |
 | Damage  | 3           | Ja                   |
 | Shield  | 3           | Ja                   |
-| Special | 1           | Nee — permanently locked after use |
+| Special | 1           | Ja — meter herlaadt na gebruik, zodat de vaardigheid opnieuw opgebouwd kan worden  |
 
 Als een meter al op het maximum aantal charges zit, stopt deze met vullen. Dit voorkomt overloop en verspild voortgang.
 
@@ -367,7 +367,7 @@ Elk chargegstype komt overeen met een player ability. Abilties worden uitgevoerd
 | Shield  | Voeg schildpunten toe aan de speler    | `PlayerShield`  |
 | Special | Krachtige eenmalige aanval             | `PlayerAttack`  |
 
-De speciale vaardigheid is permanent vergrendeld nadat deze één keer is gebruikt. Zelfs als de speler speciale tiles blijft matchen, vult de meter niet meer en kan de vaardigheid niet opnieuw worden gebruikt.
+De speciale vaardigheid kan slechts één lading tegelijk bevatten. Nadat de speler de vaardigheid heeft gebruikt, reset de meter naar nul en kan de speler opnieuw speciale tiles matchen om de meter te vullen en de vaardigheid nogmaals te ontgrendelen.
 
 ---
 
@@ -380,8 +380,6 @@ Elke ability heeft een bijbehorende `AbilityButton` in de UI. De knop luistert n
 Om het spammen van vaardigheden te voorkomen, houdt de `CombatMeter` via `abilitiesUsedThisTurn` bij hoeveel ability de speler per beurt heeft gebruikt. Dit wordt begrensd door `maxAbilitiesPerTurn` (standaard: 3).
 
 Elke beurt wordt de teller gereset via `ResetAbilityUses()`, die door `TurnManager` wordt aangeroepen aan het begin van elke spelersbeurt.
-
-Net als bij de tiledata heb ik het eenvoudig gemaakt om het maximale aantal vaardigheden per beurt aan te passen voor balancering van het spel.
 
 ---
 
@@ -408,7 +406,7 @@ flowchart TD
     R -- Heal --> S[PlayerHealth.Heal]
     R -- Damage --> T[PlayerAttack.DoDamage]
     R -- Shield --> U[PlayerShield.GainShield]
-    R -- Special --> V[PlayerAttack.SpecialAttack / permanently locked after use]
+    R -- Special --> V[PlayerAttack.SpecialAttack / meter reset na gebruik, opnieuw op te laden]
 ```
 
 ---
