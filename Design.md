@@ -4,4 +4,6 @@
 * De game is speelbaar op Android of IOS en heeft touch controls.
 * Tenminste een speelbaar level.
 
+# Design Keuzes
+
 
