@@ -13,5 +13,6 @@ Welcome to  the Bio-Breach Wiki. :D
 | [User testing](https://github.com/TheGingino/ExamenGame/wiki/User-Testing) | Onze User tests en de resultaten ervan |
 
 | External Links | Description |
+| ---------|----------|
 | [Trello](https://trello.com/b/qx7qy5el/examen-match-3) | Onze planning en trello boord. |
 | [Figma]() | Waar we onze retrospecives noteren en Moodboard hebben hangen |
