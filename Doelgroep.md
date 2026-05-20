@@ -1,3 +1,11 @@
+### **Industrie**
+Het match 3 genre heeft een associatie met "casual gamers", vaak een ouder (35+) publiek dat het spel ziet als een gedachteloze tussentijds activiteit . Met dit concept willen we dat stigma doorbreken. Het spel richt zich op gamers die uitgedaagd willen worden, en positioneert dat het match 3 genre een volwaardig en strategisch genre kan zijn.
+
+### **Onze doelgroep**
+Onze doelgroep is vooral bedoeld voor mensen van 18 tot 25  jaar. Deze grootte doelgroep was speciaal verzocht door onze opdrachtgever Azerion. Verder bestaat onze doelgroep uit mensen die houden van strategische en minder kinderachtige games. Wij hebben deze doelgroep gekozen omdat wij zelf ook van deze doelgroep zijn en wij hebben veel mensen om ons heen om onze keuzes mee te kunnen testen. 
+
+
+
 ## Persona
 **Naam**: David Lee
 
