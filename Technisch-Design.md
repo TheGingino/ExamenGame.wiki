@@ -160,7 +160,7 @@ Het script communiceert met:
 
 Elk frame checkt de `Update()` twee dingen voordat er iets gebeurt: is er al een wissel bezig (`_isSwapping`), en is invoer uitgeschakeld door een ander systeem (`_inputDisabled`)? Als een van beide waar is, keert de methode onmiddellijk terug.
 
-Aanraakinvoer heeft altijd prioriteit boven muisinvoer. Als er aanrakingen actief zijn, wordt `HandleTouch()` uitgevoerd met de eerste aanraking. Alleen als er geen aanrakingen zijn, wordt `HandleMouse()` uitgevoerd.
+TouchInput heeft altijd prioriteit boven MouseInput. Als er aanrakingen actief zijn, wordt `HandleTouch()` uitgevoerd met de eerste aanraking. Alleen als er geen aanrakingen zijn, wordt `HandleMouse()` uitgevoerd.
 
 | Method | Triggered when | What it does |
 |--------|--------------|-------------|
@@ -187,7 +187,7 @@ Deze velden worden gedeeld tussen pointerState en gereset na elk gebaar:
 
 Tijdens het bewegen meet `OnPointerMove` de afstand vanaf `_pointerDownPos`. Zodra deze de `dragThreshold` overschrijdt, wordt `_dragStarted` op true gezet en is de sleepmodus actief voor de rest van dat gebaar.
 
-Vanaf dat moment controleert elk frame of de aanwijzer zich boven een tegel bevindt die aangrenzend is aan de `_pointerTile`. Aangrenzendheid wordt bepaald door de wereldruimteafstand tussen de twee tegels te vergelijken met de `swapDistance`-drempel (`swapDistanceThreshold`, standaard **1.1**). Op het moment dat een aangrenzende tegel wordt gevonden, wordt `_swapQueued` op true gezet en start de coroutine.
+Vanaf dat moment controleert elk frame of de cursor zich boven een tegel bevindt die aangrenzend is aan de `_pointerTile`. Aangrenzendheid wordt bepaald door de WorldSpaceDistance tussen de twee tegels te vergelijken met de `swapDistance`drempel (`swapDistanceThreshold`, standaard **1.1**). Op het moment dat een aangrenzende tegel wordt gevonden, wordt `_swapQueued` op true gezet en start de coroutine.
 
 ---
 
@@ -199,7 +199,7 @@ Als de pointer wordt losgelaten zonder dat de sleepmodus is geactiveerd, roept `
 - **Tweede tik op dezelfde tegel** → deselecteert deze door `_firstClickTile` op null te zetten.
 - **Tweede tik op een aangrenzende tegel** → start de `Swap`-coroutine en wist `_firstClickTile`.
 
-`_firstClickTile` wordt bewust niet gereset bij het loslaten van de aanwijzer. Het blijft behouden tussen tikken zodat de speler kan indrukken, loslaten en dan opnieuw indrukken om het paar te voltooien. Het wordt alleen gewist wanneer een wissel plaatsvindt of dezelfde tegel twee keer wordt getikt.
+`_firstClickTile` wordt bewust niet gereset bij het loslaten van de cursor. Het blijft behouden tussen tikken zodat de speler kan indrukken, loslaten en dan opnieuw indrukken om het paar te voltooien. Het wordt alleen gewist wanneer een wissel plaatsvindt of dezelfde tegel twee keer wordt getikt.
 
 ---
 
@@ -211,7 +211,7 @@ Zowel drag als tapswap roepen dezelfde `Swap(tegelA, tegelB)` coroutine aan. Een
 | Step | What happens |
 |------|------|
 |1. Lock input | `_isSwapping = true`. `MatchTiles.SetSwappingState(true)`. Geen nieuwe wissels kunnen starten. |
-|2. Animate| `AnimateSwap` interpoleert beide tegels naar elkaars posities over 0,2 seconden. | 
+|2. Animate| `AnimateSwap` schuift beide tegels naar elkaars posities over 0,2 seconden. | 
 |3. Update positions | Transformatieposities worden vastgezet en de `_TileGrid` array in `TileGravity` wordt bijgewerkt. |
 |4. Validate | `MatchTiles.HasMatches()` controleert of de nieuwe posities een match opleveren. |
 |5. Rollback | Als er geen match is: `AnimateSwap` speelt in omgekeerde volgorde, posities en raster worden hersteld. |
@@ -351,7 +351,7 @@ Elke tegel op het speelveld wordt gedefinieerd door een `TileSO` ScriptableObjec
 - **ShieldAmount**  how much the shield meter fills
 - **SpecialAmount** how much the special meter fills
 
-De `TileType` enum definieert bij welke meter de tegel hoort: Heal, Shield, Damage, Special, en dan zijn er de normale tegels. Deze tegels zijn vullingstegels. De vullingstegels zijn er om het spel iets moeilijker te maken en te zorgen dat je niet altijd vaardighedentegels kunt matchen.
+De `TileType` enum definieert bij welke meter de tegel hoort: Heal, Shield, Damage, Special, en dan zijn er de normale tegels. Deze tegels zijn vullingstegels. De vultegels zijn er om het spel iets moeilijker te maken en te zorgen dat je niet altijd Abilitie Tiles kunt matchen.
 
 ---
 
@@ -360,8 +360,8 @@ De `CombatMeter` is een singleton die vier afzonderlijke meters beheert, één p
 
 Elke meter werkt als volgt:
 
-1. Tegels worden gematcht → de waarden van de tegels worden opgeteld → de meter vult op
-2. Meter bereikt zijn maximale waarde (standaard: 100) → meter reset naar 0 → **lading +1**
+1. Tegels worden gematcht > de waarden van de tegels worden opgeteld > de meter vult op
+2. Meter bereikt zijn maximale waarde (standaard: 100) > meter reset naar 0 > **lading +1**
 3. Een `OnChargeGained` event wordt afgevuurd zodat andere systemen, zoals de UI, hierop kunnen reageren
 
 **Charge limits per type:**
@@ -371,7 +371,7 @@ Elke meter werkt als volgt:
 | Heal    | 3           | Ja                   |
 | Damage  | 3           | Ja                   |
 | Shield  | 3           | Ja                   |
-| Special | 1           | Ja — meter herlaadt na gebruik, zodat de vaardigheid opnieuw opgebouwd kan worden  |
+| Special | 1           | Ja - meter herlaadt na gebruik, zodat de vaardigheid opnieuw opgebouwd kan worden  |
 
 Als een meter al op het maximum aantal charges zit, stopt deze met vullen. Dit voorkomt overloop en verspild voortgang.
 
@@ -389,7 +389,7 @@ Elk chargegstype komt overeen met een player ability. Abilties worden uitgevoerd
 | Shield  | Voeg schildpunten toe aan de speler    | `PlayerShield`  |
 | Special | Krachtige eenmalige aanval             | `PlayerAttack`  |
 
-De speciale vaardigheid kan slechts één lading tegelijk bevatten. Nadat de speler de vaardigheid heeft gebruikt, reset de meter naar nul en kan de speler opnieuw speciale tiles matchen om de meter te vullen en de vaardigheid nogmaals te ontgrendelen.
+De SpecialAbilitie kan slechts één lading tegelijk bevatten. Nadat de speler de vaardigheid heeft gebruikt, reset de meter naar nul en kan de speler opnieuw special tiles matchen om de meter te vullen en de vaardigheid nogmaals te ontgrendelen.
 
 ---
 
@@ -399,7 +399,7 @@ Elke ability heeft een bijbehorende `AbilityButton` in de UI. De knop luistert n
 ---
 
 ### Ability Use Limit
-Om het spammen van vaardigheden te voorkomen, houdt de `CombatMeter` via `abilitiesUsedThisTurn` bij hoeveel ability de speler per beurt heeft gebruikt. Dit wordt begrensd door `maxAbilitiesPerTurn` (standaard: 3).
+Om het spammen van Abilities te voorkomen, houdt de `CombatMeter` via `abilitiesUsedThisTurn` bij hoeveel ability de speler per beurt heeft gebruikt. Dit wordt begrensd door `maxAbilitiesPerTurn` (standaard: 3).
 
 Elke beurt wordt de teller gereset via `ResetAbilityUses()`, die door `TurnManager` wordt aangeroepen aan het begin van elke spelersbeurt.
 
