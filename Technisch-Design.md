@@ -2,6 +2,11 @@
 
 <img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/match3.gif" width="45%">
 
+<img width="80%" height="80%" alt="image_2026-05-20_095117165" src="https://github.com/user-attachments/assets/ac416481-c033-4a75-929f-6aac5223a37b" />
+
+
+
+
 ## GridSystem
 
 Om de grid te maken heb ik een Width en Height variabel gemaakt die de grootte bepaald en een CellSize variable of de grid te vergroten of verkleinen zonder de ander aan te passen. Er is een GetWorldPosition functie die de locatie van de grid kan aanpassen. Er was een probleem met dat de grid te hoog werd geinstantiate dus ik heb een gridOffset toegevoegd aan de height waarde in de GetWorldPosition die de grid omlaag of omhoog kan zetten. je hebt ook een offset voor de background image zodat hij perfect mee gaat met de grid.
