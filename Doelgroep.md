@@ -1,0 +1,31 @@
+## Persona
+**Naam**: David Lee
+
+**Age**: 22
+
+**Plaats**: Vancouver, Canada
+
+**Bio/Doel/Motivatie:** David is een gepassioneerde gamer en een grote fan van horror games, strategiespellen en Rogue-likes. Door zijn werk heeft hij veel minder tijd om te gamen, dus hij is op zoek naar een leuke en uitdagende game-ervaring die hij tijdens zijn woon-werkverkeer kan spelen.
+
+
+
+
+
+Persoonlijkheid:
+
+Sociaal: 3/10
+Mental energy: 9/10
+Vrije tijd: 2/10
+Nostalgie 7/10
+
+**Challenges**:
+1. Niet vaak mentaal uitgedaagd.
+2. Moe van makkelijke casual mobiele games .
+3. Te weinig tijd voor pc-games.
+
+**Quote**:
+* “Ik ben vaak uitgeput van werk, en heb geen tijd om na werk iets te spelen.”
+* “Ik zoek iets dat ik onderweg kan spelen maar dat gameplay heeft zoals mijn favoriete pc spelen.”
+
+Merken:
+Mega Crit (game studio), Alien (film). 
