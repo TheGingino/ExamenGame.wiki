@@ -66,13 +66,13 @@ Hier zie je onze environment zonder de schaduw shader en je kan duidelijk onze p
 Voor onze UI zijn wij voor een meer diegetic approach, als of het ui echte objecten zijn dat de speler karakter echt kan zien, daarom hebben wij veel schermen en terminals gebruikt als inspiratie voor onze UI. wij dachte ook om veel UI elementen hologrammen te maken maar uiteindelijk is de keuzen daar niet op gevallen.
 
 Omdat wij voor een space/sci-fi thema hebben gekozen zijn neon kleuren een must. We mixen het met een donkere background zodat er contrast is met de rest van de environment en het laat de neon text meer opvallen. Bij het sci-fi spaceship thema zie je ook veel technologie /schermen. Wij hebben schermen gebruikt voor onze UI omdat het realistisch is in het ruimteschip.
-<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/StyleGuide/UI-removebg.png" width="60%">
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/StyleGuide/UI-removebg.png" width="80%">
 
 
 Wij hebben ook overwegen om voor een meer “hologram” idee te gaan, maar wij maakten ons zorgen dat het dan te futurisch zou zijn.
 Een van onze grootse design principes was dat onze environment niet super futuristisch moest zijn, dus hebben wij gekozen voor een crt monitor in plaats van hologrammen 
 
-<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/StyleGuide/Hologram.png" width="60%">
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/StyleGuide/Hologram.png" width="80%">
 
 
 
