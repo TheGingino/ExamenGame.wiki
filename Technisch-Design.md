@@ -322,14 +322,15 @@ Na veel pogingen heb ik besloten om de deadlock tijdelijk te laten voor wat het 
 
 Zodra de Tiles inspawnen vallen ze naar hun positie op de grid. Het vallen is gedaan door de grid te gebruiken en met een For loop de tiles te laten vallen maar de height heeft een -1 om te zorgen dat ze niet te hoog spawnen. Het checkt ook of er wat boven zit en laat die dan ook valle en breakt erna. De tiles die niet bewegen worden ook opgeslagen voor wanneer er iets onder de tiles breekt dat ze ook naar beneden vallen naar hun nieuwe positie. De fall wordt geanimeerd met een IEnumator die een Start en End positie pakken die hij in een While gebruikt die de duration pakt om hem in gedurende de duration te laten bewegen naar het eindpunt. De PurgeDestroyedTiles is om ze uit de Pending Gravity List te halen
 
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/TIleGravity.png" width="75%">
+
 ---
 
 ## Bomb PowerUp
 De Bomb is bedoeld om een 3x3 gedeelte van de grid te breken als hij op de grid wordt gegooid. Dat werd gedaan om maar een stuk kapot te kunnen maken en niet het hele bord of een rij van de grid. Er was een probleem met het draggen van de Bomb, want hij wilde niet op de positie van je muis blijven, als UI element werkt het wel maar dan wilde hij niet interacten met de grid en om dat op te lossen heb ik de bomb een element in de wereld gemaakt en toen werkte het met de grid en met de muis door ook een gridoffset variabel erin te zetten.
 
 ![BombPowerup](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/Bomb.gif)
-
-**Place VisualSheet here**
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/BombLogic.png" width="75%">
 
 
 ## Combat System
