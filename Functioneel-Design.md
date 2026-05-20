@@ -204,6 +204,8 @@ Om te voorkomen dat spelers abilities kunnen spammen zit er een limiet op hoevee
 
 Het Combat System zorgt ervoor dat iedere match belangrijk is en dat de speler constant keuzes moet maken tussen aanvallen, verdedigen, healen of sparen voor een sterkere aanval.
 
+![Combat Visual sheet for Functional disign](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/VisualSheetCombatSystemFD.png)
+
 ## 10. Enemy Boss
 
 De vijand is een boss met een vaste set aan aanvallen. Elke beurt kiest de boss willekeurig één aanval uit zijn movepool. De schade van die aanval wordt beïnvloed door de Block Slider van de speler.
