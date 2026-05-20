@@ -3,6 +3,7 @@ Welcome to  the Bio-Breach Wiki. :D
 | Links | Description |
 | ---------|----------|
 | [Code Convention](https://github.com/TheGingino/ExamenGame/wiki/Code-Conventions) | Alle Code Conventions voor dit project |
+| [Design](https://github.com/TheGingino/ExamenGame/wiki/Design) | Het design document met alle onze keuzes en inlichtening ervoor |
 | [Doelgroep](https://github.com/TheGingino/ExamenGame/wiki/Doelgroep) | Wat onze doelgroep is en ons perfect person |
 | [Functional Design](https://github.com/TheGingino/ExamenGame/wiki/Functioneel-Design) | Hoe alles hoort te werken en hoe je het spel hoort te spelen |
 | [Notulen](https://github.com/TheGingino/ExamenGame/wiki/Notulen) | Elke notitie voor onze keuzes binnenin het project |
