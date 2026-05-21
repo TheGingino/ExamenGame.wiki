@@ -1,7 +1,85 @@
 # Sprint Planning
 
-## Sprint 1:
+## **Sprint 1:**
+### Wat er gepland staat
+* Grid System
+  * Een grid script met variablen voor hoe hoog en hoe breed het gaat zijn met een cellSize optie
+  * Er is ook een background tile die wordt geinstantiate met de size van de grid en een offsetX om hem perfect neer te zetten
+* Tile System
+  * Een Scriptable Object class met variabelen voor de Sprite en een Enum met de types van de Tiles
+  * Tiles spawnen op de grid en er ze spawnen alleen op de grootte van het grid om makkelijk grote of kleine levels te maken.
+  * Ze kunnen niet spawnen met een automatische Match.
+* Match Detectie
+  * Moet de tiles naast de geswapte tiles kunnen checken
+  * Delete de tiles waar 3 of meer van dezelfde soort naast elkaar staan
+* Swap Mechanics
+  * Je kan Verticaal en Horizontaal swipen
+  * De tiles worden terug gezet naar de originele positie als er geen match is
+* Shuffle System / Deadlock
+  * Zodra er geen mogelijkheid meer is om een match te maken shufflet de tiles op de grid.
+* Chain Reactions
+  * Meerdere matches achter elkaar kunnen maken
+* Basis van Enemy
+  * De Enemy bevat health
+* Main Menu
+  * 2 knoppen om te spelen of te stoppen en een knop voor de Options
+* Level Selection Screen
+  * Knoppen om Levels te spelen
+  * Placeholder art
 
-## Sprint 2:
+### Verdeling:
+* Gino: De Grid en Tile System [US](https://trello.com/c/vyBe17fx/6-tile-system), Match Detectie [US](https://trello.com/c/YzonBzqi/2-match-detectie), Swap Mechanic [US](https://trello.com/c/0o371CDp/3-swap-mechanic), Chain Reaction.
+* Kiana:Level Selection Screen [text](url). 
+* Juul:Main Menu [US](https://trello.com/c/YnoH6epS/10-start-scherm), Options menu [US](url)
+* Nikki: Poging 1 Shuffle System/ Deadlock [US](https://trello.com/c/hJfY5rel/4-schuffel-systeem-deadlock-systeem)
 
-## Sprint 3:
+## **Sprint 2:**
+### Wat er gepland staat:
+* Tile falling
+  * Als er tiles breken vallen de tiles naar beneden op de plek waar de andere kapot zijn gegaan
+  * Zodra er nieuwe tiles spawnen vallen ze van boven naar beneden op een plek waar ze terecht kunnen.
+* Damage health system
+  * De player heeft Health
+  * De Enemy heeft Health
+  * Er is een functie om damage te nemen en damage te doen.
+* Abilities
+  * een Enum die 4 opties heeft voor Health, Shield, Attack of SpecialAttack
+  * na matches maken met een soort bouwt er een charge op
+  * als de charge vol is kan je de ability gebruiken en daarna gaat het leeg
+  * je kan charges opbouwen om meerdere te doen.
+* Enemy
+  * De enemy kan aanvallen en heeft een gebonden animatie
+  * De enemy kan damage nemen
+  * er is een functie die bepaalt hoeveel damage er gedaan wordt bij de Speler.
+* Usable item
+  * Een bomb die een 3x3 area delete op de grid
+  * Je kan de Bomb bewegen naar de grid
+  * heeft een quantity die je kan instellen zodat je er niet te veel hebt
+  * als je niet de grid raakt gaat hij terug naar zijn plek
+* Turn based system
+  * Na elke 5 turns valt de enemy jouw aan
+  * Turn gaat omlaag als je een swipe maakt die matcht
+* win state
+  * Als de enemy dood is komt er een win screen met 2 knoppen
+  * als je verliest komt er een lose screen
+  * de text op de ui verandert op basis als je wint of niet
+* Safe System
+  * Instelbare Array met alle Levels.
+  * heeft een Index die mee gaat met de array en zet alles boven het getal op locked
+* Tutorial
+  * een Tutorial in de vorm van Pagina's waar je door kan gaan naar de volgende en terug
+  * elke pagina bevat een ander onderdeel van de game
+
+### Verdeling:
+Gino: Tile Gravity [US](url), Usable Item [US](url), Safe System [text](url)
+Kiana: Tutorial om je het spel uit te leggen, ![Tutorial][https://trello.com/c/CXaSmYeN/27-tutorial] 
+Juul: Enemy [text](url) 
+Nikki: Abilities, Player, [text](url) [text](url)
+
+## **Sprint 3:**
+### Wat er gepland staat
+* Level Selection Swipe
+* Limited 
+  * elke 5 turns heb je 3 char
+
+### **Verdeling**:
