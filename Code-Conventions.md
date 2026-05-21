@@ -6,7 +6,7 @@
 ## Examples
 ```
  private Image _clockTimer
- [SerializeField] private TextMeshProUGUI countdownText
+ [SerializeField] private TextMeshProUGUI _countdownText
 ```
 
 
