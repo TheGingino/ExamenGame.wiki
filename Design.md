@@ -59,5 +59,5 @@ de buttons hebben een locked material en een unlocked material, de unlocked mate
 
 Ook om duidelijkheid te brengen voor de spelers hebben we er voor gekozen om op de eerste 3 levels een pijl omhoog te zetten sinds we alleen een boss battle hebben en geen andere levels
 
-<img src="" width="">
-<img src="" width="">
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Design/LockedButton.png" width="40%">
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Design/UnlockedButton.png" width="40%">
