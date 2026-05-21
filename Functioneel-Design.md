@@ -5,6 +5,10 @@
 ## Wat is onze Game
 Bio-Breach is een roguelike match 3 game die gemixt is met een TurnBased system die inspiratie heeft gehad van DeadCells voor de visuals en Slay The Spire voor de game mechanics. Je gebruikt de match 3 om charges op te bouwen om te kunnen aanvallen, healen of jezelf te shielden tegen een aanval van de vijand
 
+## Gameplay video
+
+[Link naar gameplay video](https://youtube.com/shorts/9PFY-KIGS2A?feature=share)
+
 ---
 
 ## 1. Grid System
@@ -206,9 +210,14 @@ Het Combat System zorgt ervoor dat iedere match belangrijk is en dat de speler c
 
 ![Combat Visual sheet for Functional disign](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/VisualSheetCombatSystemFD.png)
 
-## 10. Enemy Boss
+## 10. Enemy Boss Behaviour
+Maak matches, verzamel ability charges en versla de enemy
 
-De vijand is een boss met een vaste set aan aanvallen. Elke beurt kiest de boss willekeurig één aanval uit zijn movepool. De schade van die aanval wordt beïnvloed door de Block Slider van de speler.
+### Attack
+De vijand valt de speler aan na elke 5 zetten. De schade wordt willekeurig bepaald en ligt tussen de 1 en 5 damage. Lagere damagewaarden hebben hierbij een grotere kans om gerold te worden.
+
+### Health
+De enemy heeft een eigen healthbar. De speler kan de enemy aanvallen met een normale attack of een special attack. Wanneer de speler een ability gebruikt, gaat de healthbar van de enemy omlaag. Zodra de healthbar leeg is, gaat de enemy dood en wint de speler het level.
 
 
 ## 11. Tile PowerUp Slider
