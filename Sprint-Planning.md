@@ -117,6 +117,7 @@
 
 
 ### **Verdeling**:
+* Iedereen: Github en Trello aanvullen
 * Gino: Deadlock system [US](https://trello.com/c/hJfY5rel/4-schuffel-systeem-deadlock-systeem) , Bug Fixes 
 * Juul: SFX [US](https://trello.com/c/msVUSBKd/94-sfx) , VFX [US](https://trello.com/c/j9oJ6YCq/95-vfx), Ability Point Visuals , Bug Fixes
 * Kiana: Updated Tutorial [US](https://trello.com/c/CXaSmYeN/27-tutorial)
