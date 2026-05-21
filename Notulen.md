@@ -658,20 +658,20 @@ Struggles:
 Struggles: Nope 
 
 21/5/2026
-Bo:  documentatie
+* Bo:  documentatie
 Struggles: nope
-Robin: documentatie, nederlands examen
+* Robin: documentatie, nederlands examen
 Struggles:  geluid
-Gui: documentatie
+* Gui: documentatie
 Struggles: veel werk
-Min:documentatie
+* Min:documentatie
 Struggles:  nope
-Juul: documentatie
+* Juul: documentatie
 Struggles: nope
-Kiana: documentatie
+* Kiana: documentatie
 Struggles: nope
-Nikki:  thuis
-Gino: documentatie
+* Nikki:  design docu gedaan
+* Gino: documentatie
 Struggles: benauwd
 
 # Sprint Review:
