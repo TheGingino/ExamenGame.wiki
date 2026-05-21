@@ -6,6 +6,9 @@
 
 # Design Keuzes
 
+## Game Engine keuze
+We kozen ervoor om Unity te gaan gebruiken, omdat iedereen bekend is met Unity en niemand met Unreal Engine wilde gaan werken. De specifieke versie die wij hebben gebruikt is 2022.3.62f sinds de meeste mensen in het team die versie al hadden en omdat we die gebruikte voor de proef proeve
+
 ## Design keuzes voor het CombatSystem
 **Auteur:** [Nikki van Wijngaarden]
 
@@ -38,3 +41,13 @@ We hebben voor dit idee gekozen omdat het afwijkt van de traditionele Match 3 me
 De filler tiles die geen meters opladen maken dit nog uitdagender, want het bord is nooit volledig gevuld met nuttige tiles dus je moet ook omgaan met zetten die niets opleveren.
 
 ![CombatMeters](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/cobatmeters.png)
+
+
+## Grid System
+Tijdens het maken van de grid system waren er meerdere dingen opgevallen, Als we het als UI element deden kwamen er complicaties met het swappen van de tiles en dat er geen 3D objecten gebruikt konden worden. Met World Objects waren er minder issues dus na het bespreken hebben ervoor gekozen dat de Grid een World Object te maken zodat we 3D objecten als tijdelijke Tiles konden gebruiken en later een meerlaags Tile te maken voor VFX en een groot TV scherm als background voor de Grid.
+
+## Bomb
+De bom had meerdere problemen, origineel zou het een UI element zijn die je kon draggen naar de grid en dan zou hij zijn werk doen als bom, maar dat ging niet zoals plan. Als UI element wilde het niet werken met de grid dat een World Object is. We kozen er toen voor om het ook een World Object te maken zodat het kan interacten met de grid. Toen dat gedaan was kwam er een nieuw probleem met het draggen, IPointers werkten niet omdat het niet de muis ging volgen. We kozen om een custom drag te maken om het probleem op te lossen en makkelijk bruikbaar zal zijn voor potentiele toekomstige Usable Items
+
+## Energy Points
+We hebben ervoor gekozen om de feedback te verwerken dat het spel makkelijk is als je de Abilities kan spammen dus we hebben toegevoegd dat je 3 Energy points kan gebruiken per 5 turns. Na het gebruik van de ability gaat er een Energy point omlaag en zodra jouw turn weer begint resetten de Energy Points en kan je er weer 3 gebruiken. Het geeft de speler meer uitdaging en dat je meer moet denken welke ability je gaat gebruiken. De spelers en de klant vinden dat fijner.
