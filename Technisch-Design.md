@@ -375,7 +375,149 @@ Elke meter werkt als volgt:
 
 Als een meter al op het maximum aantal charges zit, stopt deze met vullen. Dit voorkomt overloop en verspild voortgang.
 
-Alle waarden, zoals het maximum aantal charges, de maximale meterwaarde en de tegelwaarden, kunnen in de inspector worden aangepast om het balanceren van het spel eenvoudiger te maken.
+Alle waarden, zoals het maximum aantal charges, de maximale meterwaarde en de tegelwaarden, kunnen in de inspector worden aangepast om het balanceren van het spel eenvoudiger te maken.`
+
+---
+
+### CombatMeter Charges
+
+Het `CombatMeterBar` script beheert de visuele balk van een combat meter in Unity. Het script zorgt ervoor dat de meter soepel vult op basis van de huidige waarde in de `CombatMeter`. Wanneer een meter volledig gevuld raakt, speelt het script een animatie en een geluid af via een coroutine. Daarnaast schaalt het script de UI-balk dynamisch en verbergt het de balk wanneer deze leeg is. Het script ondersteunt meerdere types meters, zoals Heal, Damage, Shield en Special, en reageert via events op veranderingen in de combat meter.
+
+
+### Flowchart
+
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["Start"]
+
+    B --> C{"CombatMeter Instance Exists"}
+
+    C -->|Yes| D["Subscribe To OnChargeGained Event"]
+
+    C -->|No| E["Do Nothing"]
+
+    D --> F["Update Loop"]
+
+    F --> G{"Full Routine Running"}
+
+    G -->|Yes| H["Return"]
+
+    G -->|No| I["Get Fill Percentage"]
+
+    I --> J["Lerp Current Fill Toward Target"]
+
+    J --> K["Clamp Fill Between 0 and 1"]
+
+    K --> L["ApplyScale"]
+
+    L --> M["Scale Bar UI"]
+
+    M --> N{"Current Fill > 0.01"}
+
+    N -->|Yes| O["Show Bar"]
+
+    N -->|No| P["Hide Bar"]
+
+    F --> Q["Charge Event Triggered"]
+
+    Q --> R["HandleChargeGained"]
+
+    R --> S{"Charge Type Matches"}
+
+    S -->|No| T["Return"]
+
+    S -->|Yes| U["Start HandleFull Coroutine"]
+
+    U --> V["Set Full Routine Running True"]
+
+    V --> W["Set Fill To 1"]
+
+    W --> X["ApplyScale"]
+
+    X --> Y["Trigger Surge Animation"]
+
+    Y --> Z["Play Charge SFX"]
+
+    Z --> AA["Wait Full Pause Time"]
+
+    AA --> AB["Set Fill To 0"]
+
+    AB --> AC["ApplyScale"]
+
+    AC --> AD["Set Full Routine Running False"]
+
+    F --> AE["Object Destroyed"]
+
+    AE --> AF{"CombatMeter Exists"}
+
+    AF -->|Yes| AG["Unsubscribe Event"]
+
+    AF -->|No| AH["End"]
+```
+
+### Class Diagram
+
+```mermaid
+classDiagram
+
+class CombatMeterBar {
+    - TileType type
+    - Transform bar
+    - float lerpSpeed
+    - float fullPauseTime
+    - Animator animator
+    - AudioSource chargeSFX
+    - float currentFill
+    - bool isFullRoutineRunning
+
+    + Start()
+    + OnDestroy()
+    + Update()
+    + HandleChargeGained(TileType gainedType)
+    + HandleFull()
+    + ApplyScale()
+    + GetFillPercentage()
+}
+
+class CombatMeter {
+    + Instance
+    + OnChargeGained
+    + HealCurrent
+    + DamageCurrent
+    + ShieldCurrent
+    + SpecialCurrent
+    + healMax
+    + damageMax
+    + shieldMax
+    + specialMax
+}
+
+class Animator {
+    + SetTrigger(string triggerName)
+}
+
+class AudioSource {
+    + Play()
+}
+
+class Transform {
+    + localScale
+    + gameObject.SetActive()
+}
+
+class TileType
+
+CombatMeterBar --> CombatMeter : reads charge values
+CombatMeterBar --> Animator : triggers animation
+CombatMeterBar --> AudioSource : plays audio
+CombatMeterBar --> Transform : scales UI bar
+CombatMeterBar --> TileType : checks meter type
+```
+
+<img width="426" height="240" alt="Bar" src="https://github.com/user-attachments/assets/6d3db3ca-4b0e-4e52-a4ee-be94d4f89a50" />
+
+
 
 ---
 
