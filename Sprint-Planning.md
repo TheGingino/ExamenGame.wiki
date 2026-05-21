@@ -29,8 +29,8 @@
 
 ### Verdeling:
 * Gino: De Grid en Tile System [US](https://trello.com/c/vyBe17fx/6-tile-system), Match Detectie [US](https://trello.com/c/YzonBzqi/2-match-detectie), Swap Mechanic [US](https://trello.com/c/0o371CDp/3-swap-mechanic), Chain Reaction.
-* Kiana:Level Selection Screen [text](url). 
-* Juul:Main Menu [US](https://trello.com/c/YnoH6epS/10-start-scherm), Options menu [US](url)
+* Kiana:Level Selection Screen [US](https://trello.com/c/JwefY9kA/11-level-slection). 
+* Juul:Main Menu [US](https://trello.com/c/YnoH6epS/10-start-scherm), Options menu [US](https://trello.com/c/tTcWbxly/96-us-options-menu)
 * Nikki: Poging 1 Shuffle System/ Deadlock [US](https://trello.com/c/hJfY5rel/4-schuffel-systeem-deadlock-systeem)
 
 ## **Sprint 2:**
