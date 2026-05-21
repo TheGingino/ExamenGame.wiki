@@ -36,3 +36,5 @@ Door tiles te matchen spaar je dus langzaam je meters op totdat ze vol zijn en j
 We hebben voor dit idee gekozen omdat het afwijkt van de traditionele Match 3 mechanic en het een stuk interessanter maakt voor de speler. In de meeste Match 3 games match je gewoon mindlessly wat er beschikbaar is en kijk je wat er gebeurt, maar wij wilden dat de speler echt na moest denken over wat hij doet. De inspiratie hiervoor kwam van een examengame die tijdens de uitleg werd laten zien waarbij een soortgelijke koppeling werd gebruikt, dat sprak ons meteen aan omdat je constant keuzes moet maken: ga je voor aanvallen, healen of je voorbereiden op de volgende aanval van de vijand?
 
 De filler tiles die geen meters opladen maken dit nog uitdagender, want het bord is nooit volledig gevuld met nuttige tiles dus je moet ook omgaan met zetten die niets opleveren.
+
+![CombatMeters](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/cobatmeters.png)
