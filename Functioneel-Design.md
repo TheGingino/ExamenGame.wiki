@@ -222,7 +222,7 @@ De enemy heeft een eigen healthbar. De speler kan de enemy aanvallen met een nor
 
 <img width="240" height="426" alt="Win" src="https://github.com/user-attachments/assets/187fa60b-6a08-4031-83a6-7116bd62ca2c" />
 
-## Player Behaviour
+## 11. Player Behaviour
 De speler heeft toegang tot 4 verschillende abilities: Attack, Shield, Heal en Special Attack. Deze abilities moet de speler gebruiken om de enemy te verslaan. Door matches te maken, worden de abilities opgeladen. Zodra een ability volledig is opgeladen, kan de speler deze gebruiken.
 
 
@@ -244,12 +244,12 @@ Door de groene tiles met een kruis erop te matchen, wordt de Heal ability opgela
 Door de gele tiles met een cirkel erop te matchen, wordt de Special Attack ability opgeladen. Zodra deze volledig is opgeladen, wordt de special attack move vrijgespeeld. Door op de knop te drukken met hetzelfde gele cirkel-symbool als op de match tiles, activeert de speler de move. De enemy ontvangt vervolgens 10 damage.
 
 
-## 11. Tile PowerUp Slider
+## 12. Tile PowerUp Slider
 
 De speler heeft een PowerUp Slider die oplaadt naarmate er matches worden gemaakt. Wanneer de slider vol is, kan de speler een speciale move activeren via een knop of slider in de HUD. De Block Slider werkt op dezelfde manier en vermindert de schade van de boss wanneer hij vol is.
 
 
-## 12. Screens
+## 13. Screens
 
 ### Start Screen
 Het eerste scherm dat de speler ziet. Bevat drie knoppen:
