@@ -1154,6 +1154,10 @@ Het Level Selection Screen is heel simpel, Druk op het level en hij laad. Levels
 ## Turn Based System
 Het "Turn-based" system is heel direct. Je hebt 5 zetten om te doen wat je wilt in je beurt en wanneer je alle zetten heb gezet is het de beurt van de Enemy. Die valt aan en dan is het weer jou beurt. 
 
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Kiana/TurnManagerVisualSheet.png" width="80%">
+
+<img width="80%" height="80%" alt=""/>
+
 ## Tutorial 
 The Tutorial is a Tutorial not a lot to explain about. Three buttons those being: Next, Previous and Skip. Next and previous to scroll through the tutorial and Skip to click it away instantly.
 
