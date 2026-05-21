@@ -51,3 +51,13 @@ De bom had meerdere problemen, origineel zou het een UI element zijn die je kon 
 
 ## Energy Points
 We hebben ervoor gekozen om de feedback te verwerken dat het spel makkelijk is als je de Abilities kan spammen dus we hebben toegevoegd dat je 3 Energy points kan gebruiken per 5 turns. Na het gebruik van de ability gaat er een Energy point omlaag en zodra jouw turn weer begint resetten de Energy Points en kan je er weer 3 gebruiken. Het geeft de speler meer uitdaging en dat je meer moet denken welke ability je gaat gebruiken. De spelers en de klant vinden dat fijner.
+
+## Level Selection Screen
+Om de Level Selection Screen interessanter te maken hebben we de keuze genomen om een ship als locatie te hebben en 3d buttons om op te klikken, daarnaast hebben we ook een swipe toegevoegd dat je van onder naar boven kan swipen om te zien waar de volgende levels naartoe wijzen. 
+
+de buttons hebben een locked material en een unlocked material, de unlocked material is met bloed waardoor je ziet dat je de level ook hebt verslagen en welke nog niet. Daar kozen we voor omdat het dan makkelijk door te hebben was voor ons en de spelers. 
+
+Ook om duidelijkheid te brengen voor de spelers hebben we er voor gekozen om op de eerste 3 levels een pijl omhoog te zetten sinds we alleen een boss battle hebben en geen andere levels
+
+<img src="" width="">
+<img src="" width="">
