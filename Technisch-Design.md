@@ -578,6 +578,86 @@ flowchart TD
 ![Tiledata](https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Nikki/Visual%20sheet%20Tile%20Data.png)
 ---
 
+---
+### Healthbar
+Zowel de speler als de enemy maken gebruik van een healthbar. Beide maken ze gebruik van hetzelde systeem. De healthbar laat zien hoeveel health de speler en enemy hebben. Iedere keer dat een van hun damage krijgt of juist health erbij krijgt, word de healthbar met behulp van lerp bewogen. 
+
+### Flowchart
+```mermaid
+flowchart TD
+
+    A["Game Starts"] --> B["SetMaxHealth Called"]
+
+    B --> C["Set Slider Max Value"]
+
+    C --> D["Set Slider Current Value"]
+
+    D --> E["Set Target Value"]
+
+    E --> F["Update Loop"]
+
+    F --> G["Lerp Slider Value Toward Target"]
+
+    G --> H{"Difference < 0.1"}
+
+    H -->|Yes| I["Snap Slider To Target"]
+
+    H -->|No| J["Continue Smooth Interpolation"]
+
+    F --> K["SetHealth Called"]
+
+    K --> L["Update Target Value"]
+
+    F --> M["ShowShieldVisual Called"]
+
+    M --> N["Set Shield Sprite"]
+
+    F --> O["HideShieldVisual Called"]
+
+    O --> P["Set Normal Sprite"]
+```
+### Class Diagram
+
+```mermaid
+classDiagram
+
+class HealthBar {
+    + Slider slider
+    - float smoothSpeed
+    - float targetValue
+    - Image healthBarImage
+    - Sprite normalSprite
+    - Sprite shieldSprite
+
+    + SetMaxHealth(int health)
+    + SetHealth(int health)
+    + Update()
+    + ShowShieldVisual()
+    + HideShieldVisual()
+}
+
+class Slider {
+    + maxValue
+    + value
+}
+
+class Image {
+    + sprite
+}
+
+class Sprite
+
+HealthBar --> Slider : updates slider values
+HealthBar --> Image : changes UI sprite
+HealthBar --> Sprite : uses sprites
+
+```
+
+
+<img width="500" height="300" alt="Healthbar" src="https://github.com/user-attachments/assets/b8f5141e-defa-4c91-bd50-13a1be15b989" />
+
+
+
 ## Enemy Behaviour
 De speler moet de vijand verslaan om het level te winnen.
 
