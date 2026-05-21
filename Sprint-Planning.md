@@ -72,10 +72,10 @@
   * elke pagina bevat een ander onderdeel van de game
 
 ### Verdeling:
-Gino: Tile Gravity [US](https://trello.com/c/DgFVveGc/91-tile-gravity), Usable Item [US](https://trello.com/c/KrWcvcID/47-item), Safe System [US](https://trello.com/c/0K3scg4k/28-save-system), Progress Reset [US Reset](https://trello.com/c/yykTcf9S/46-progress-resetter)
-Kiana: Tutorial om je het spel uit te leggen, ![Tutorial][https://trello.com/c/CXaSmYeN/27-tutorial] 
-Juul: Enemy [US Enemy Health](https://trello.com/c/BaDKoA1M/31-boss-battle-health) , [US Enemy](https://trello.com/c/jilbKU0e/30-boss-battle-enemy)
-Nikki: Abilities [Health](https://trello.com/c/BaDKoA1M/31-boss-battle-health)[Shield](https://trello.com/c/y103jP2B/33-boss-battle-shield)[Damage](https://trello.com/c/ajZHxiPJ/32-boss-battle-attack)[Special](https://trello.com/c/AvrEjEMM/34-boss-battle-special-attack), Player, [US Player Health]() [US Player](https://trello.com/c/DpLX4Dox/29-boss-battle-player)
+* Gino: Tile Gravity [US](https://trello.com/c/DgFVveGc/91-tile-gravity), Usable Item [US](https://trello.com/c/KrWcvcID/47-item), Safe System [US](https://trello.com/c/0K3scg4k/28-save-system), Progress Reset [US Reset](https://trello.com/c/yykTcf9S/46-progress-resetter)
+* Kiana: Tutorial om je het spel uit te leggen, ![Tutorial][https://trello.com/c/CXaSmYeN/27-tutorial] 
+* Juul: Enemy [US Enemy Health](https://trello.com/c/BaDKoA1M/31-boss-battle-health) , [US Enemy](https://trello.com/c/jilbKU0e/30-boss-battle-enemy)
+* Nikki: Abilities [Health](https://trello.com/c/BaDKoA1M/31-boss-battle-health)[Shield](https://trello.com/c/y103jP2B/33-boss-battle-shield)[Damage](https://trello.com/c/ajZHxiPJ/32-boss-battle-attack)[Special](https://trello.com/c/AvrEjEMM/34-boss-battle-special-attack), Player, [US Player Health]() [US Player](https://trello.com/c/DpLX4Dox/29-boss-battle-player)
 
 ## **Sprint 3:**
 ### Wat er gepland staat
@@ -117,7 +117,7 @@ Nikki: Abilities [Health](https://trello.com/c/BaDKoA1M/31-boss-battle-health)[S
 
 
 ### **Verdeling**:
-Gino: Deadlock system [US](https://trello.com/c/hJfY5rel/4-schuffel-systeem-deadlock-systeem), Bug Fixes 
-Juul: SFX, VFX, Ability Point Visuals, Bug Fixes
-Kiana: Updated Tutorial [US](https://trello.com/c/CXaSmYeN/27-tutorial)
-Nikki: Energy Points
+* Gino: Deadlock system [US](https://trello.com/c/hJfY5rel/4-schuffel-systeem-deadlock-systeem), Bug Fixes 
+* Juul: SFX [US](https://trello.com/c/msVUSBKd/94-sfx), VFX [US](https://trello.com/c/j9oJ6YCq/95-vfx), Ability Point Visuals, Bug Fixes
+* Kiana: Updated Tutorial [US](https://trello.com/c/CXaSmYeN/27-tutorial)
+* Nikki: Energy Points [US](https://trello.com/c/FcmxatCk/77-energy-points)
