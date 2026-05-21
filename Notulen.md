@@ -657,6 +657,22 @@ Struggles:
 * Gino: Documentatie
 Struggles: Nope 
 
+21/5/2026
+Bo:  documentatie
+Struggles: nope
+Robin: documentatie, nederlands examen
+Struggles:  geluid
+Gui: documentatie
+Struggles: veel werk
+Min:documentatie
+Struggles:  nope
+Juul: documentatie
+Struggles: nope
+Kiana: documentatie
+Struggles: nope
+Nikki:  thuis
+Gino: documentatie
+Struggles: benauwd
 
 # Sprint Review:
 
