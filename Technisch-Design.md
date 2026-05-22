@@ -947,6 +947,10 @@ Om health terug te krijgen, kan de speler de Heal ability gebruiken. Deze abilit
 Wanneer de speler de heal move gebruikt, krijgt de speler health terug en wordt de healthbar weer verhoogd. Hierdoor kan de speler langer overleven en strategisch omgaan met de aanvallen van de enemy.
 
 
+
+<img width="1200" height="900" alt="HealVS" src="https://github.com/user-attachments/assets/8d415bcb-1b55-4c82-a933-41fb26774b22" />
+
+
 ### Flowchart
 
 ```mermaid
