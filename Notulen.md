@@ -746,7 +746,28 @@ Mensen afleiden door te veel te praten met anderen.
 Zeggen dat we kunnen praten en werken te gelijk, dat is niet waar.
 
 ## Retrospective 3
+DO: 
+Good timing on documentation. 
+Great team flow. 
+Polishing Touches were perfect.
+Nice timing of completion.
+Taakverdeling was goed.
+Mooi eindproduct gemaakt. 
+Presentatie ging soepel
 
+Start doing:
+Communicatie tussen Art en Dev. 
+Betere Communicatie tussen thuis en school.
+Regelmatig updates sturen wanneer je thuis werkt.  
+Eerder Documenteren
+
+DON'T: 
+Doner Donderdag 
+Veel laat zijn, kon beter
+Wanneer je thuis zit geen contact
+Minder vaak tijdens het werk op telefoon zitten
+Minder afleiding/procrastination
+Niet doorgeven wanneer je er niet bent
 
 # Sprint Refinement:
 ### Sprint 1
