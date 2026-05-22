@@ -1154,9 +1154,58 @@ Het Level Selection Screen is heel simpel, Druk op het level en hij laad. Levels
 ## Turn Based System
 Het "Turn-based" system is heel direct. Je hebt 5 zetten om te doen wat je wilt in je beurt en wanneer je alle zetten heb gezet is het de beurt van de Enemy. Die valt aan en dan is het weer jou beurt. 
 
-<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Kiana/TurnManagerVisualSheet.png" width="80%">
+### Flowchart
 
-<img width="80%" height="80%" alt=""/>
+```mermaid
+flowchart TD
+    START([Game Start]) --> SPT["StartPlayerTurn()
+    • playerTurn = true
+    • _currentSwaps = 0
+    • SetInputState(true)
+    • OnPlayerTurnStart.Invoke()
+    • ShowTurnImage(isPlayer: true)
+    • UpdateSwapUI()"]
+
+    SPT --> WAIT[Wait for player input]
+
+    WAIT --> RS[s13]
+
+    RS -->|s17| WAIT
+    RS -->|s18| INC["_currentSwaps++
+    UpdateSwapUI()"]
+
+    INC --> CHECK[s14]
+
+    CHECK -->|s19| WAIT
+    CHECK -->|s20| EPT["EndPlayerTurn()
+    • playerTurn = false
+    • SetInputState(false)
+    • OnEnemyTurnStart.Invoke()
+    • ShowTurnImage(isPlayer: false)
+    • StartCoroutine(EnemyTurnCoroutine)"]
+
+    EPT --> W1["⏱ WaitForSeconds(0.5s)"]
+    W1 --> OET["OnEnemyTurn.Invoke()
+    (enemy logic runs here)"]
+    OET --> W2["⏱ WaitForSeconds(2.5s)"]
+    W2 --> SPT
+
+    subgraph UI ["UI / Fade System"]
+        SHW["ShowTurnImage(isPlayer)
+        stops active fade coroutine"]
+        SHW --> FTI["FadeTurnIndicator()
+        fade out current indicator
+        fade in next indicator
+        fade out next indicator"]
+        SHW --> FD["Fade()
+        lerp CanvasGroup.alpha
+        over _fadeDuration (0.5s)
+        SetActive(false) at α = 0"]
+    end
+
+    EPT -.->|triggers| SHW
+    SPT -.->|triggers| SHW
+``` 
 
 ## Tutorial 
 The Tutorial is a Tutorial not a lot to explain about. Three buttons those being: Next, Previous and Skip. Next and previous to scroll through the tutorial and Skip to click it away instantly.
