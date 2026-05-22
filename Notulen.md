@@ -702,6 +702,15 @@ Duidelijker maken welke health van de speler is en welke van de enemy.
 UI niet duidelijk genoeg.
 Test met verschillende versies van de UI.
 
+
+## Sprint 3
+De sfeer en mood is geweldig.
+Er moet iets beter geluisterd worden naar de feedback van de klant.
+De UI is nog steeds niet helemaal duidelijk. 
+Zo is het nog niet duidelijk dat de bom voor op de grid is.
+Het is een product dat echt af en gepolished is.
+De klant is trots!
+
 # Retrospectives:
 ## Retrospective 1:
 Ging goed:
