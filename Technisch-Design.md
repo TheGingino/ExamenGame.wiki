@@ -662,7 +662,19 @@ HealthBar --> Sprite : uses sprites
 De speler moet de vijand verslaan om het level te winnen.
 
 ## Enemy Attack
-Elke keer dat de speler 5 matches maakt, is het de beurt van de vijand. De vijand zal daarna de speler aanvallen. De schade die hij doet, verschilt per beurt.
+Na elke 5 matches van de speler start de beurt van de vijand. De vijand voert vervolgens een aanval uit met een willekeurig gekozen attack animation. Tijdens deze aanval wordt er ook een sound effect afgespeeld om de aanval meer feedback te geven aan de speler.
+
+Wanneer de aanval is uitgevoerd, gebruikt het systeem een random roll om te bepalen hoeveel damage de speler ontvangt. Dit gebeurt met een gewogen random systeem. Eerst wordt er een willekeurig getal tussen de 0 en 100 gerold. Op basis van deze uitkomst wordt bepaald hoeveel damage de vijand doet.
+
+De kansverdeling werkt als volgt:
+
+* 1 damage → 50% kans
+* 2 damage → 25% kans
+* 3 damage → 15% kans
+* 4 damage → 10% kans
+
+Hierdoor komen lage damagewaarden vaker voor dan hoge damagewaarden. Dit zorgt ervoor dat de aanvallen van de vijand onvoorspelbaar blijven, terwijl de speler meestal geen extreem hoge damage ontvangt. Zodra de damage is berekend, verliest de speler health en gaat de healthbar omlaag.
+
 
 ### Flowchart
 ```mermaid
@@ -741,7 +753,12 @@ EnemyAttack --> Random : generates values
 ```
 
 ## Enemy Health
-Wanneer de speler de vijand beschadigt, gaat de healthbar van de vijand omlaag. Er wordt ook gecontroleerd of de healthbar 0 heeft bereikt. Als dat zo is, wordt de winstate geactiveerd. Daarnaast worden animaties en geluidseffecten afgespeeld.
+De enemy heeft een eigen health systeem dat gekoppeld is aan een healthbar. Wanneer de speler een attack of special attack gebruikt, ontvangt de enemy damage en gaat de healthbar omlaag. Hierdoor krijgt de speler direct visuele feedback over hoeveel health de enemy nog over heeft.
+
+De damage wordt verwerkt via het enemy health script. Dit script houdt bij hoeveel health de enemy nog heeft en vermindert deze waarde wanneer de enemy geraakt wordt. Daarna wordt de healthbar automatisch geüpdatet zodat de nieuwe hoeveelheid health zichtbaar wordt op het scherm.
+
+Als de health van de enemy op 0 komt, wordt de enemy verslagen. Er wordt dan een death state geactiveerd en de speler wint het level. Hierdoor vormt de healthbar niet alleen een visuele indicator, maar ook een belangrijk onderdeel van de gameplay loop.
+
 
 ### Flowchart
 
@@ -840,7 +857,10 @@ EnemyHealth --> GameEndManager : triggers win state
 De speler heeft meerdere abilities. Hier leggen we uit hoe deze allemaal in elkaar zitten.
 
 ## Player Attack
-De speler kan de enemy aanvallen. De speler kan een standaard aanval uitvoeren of één keer een speciale aanval gebruiken. Dat werkt als volgt.
+De speler kan de enemy aanvallen met een standaard aanval. Om deze aanval te gebruiken, moet de speler eerst rode tiles met een zwaard erop matchen. Elke match laadt de Attack ability verder op. Zodra de ability volledig is opgeladen, wordt de attack move vrijgespeeld en kan de speler deze activeren via de knop in de UI.
+
+Wanneer de speler de attack move gebruikt, ontvangt de enemy 5 damage. Deze damage wordt verwerkt in het enemy health systeem, waarna de healthbar van de enemy omlaag gaat. Hierdoor krijgt de speler direct visuele feedback dat de aanval succesvol geraakt heeft.
+
 
 ### Flowchart
 
@@ -919,7 +939,12 @@ PlayerAttack --> AudioSource : plays audio
 ```
 
 ## Player health
-De speler verliest health wanneer hij wordt aangevallen door de enemy. De speler kan echter health terugkrijgen door de heal ability te gebruiken. Dat werkt als volgt.
+De speler verliest health wanneer hij wordt aangevallen door de enemy. Iedere aanval vermindert de huidige health van de speler, waardoor de healthbar omlaag gaat. Hoeveel health de speler verliest, hangt af van de damage die de enemy tijdens zijn beurt rolt.
+
+Om health terug te krijgen, kan de speler de Heal ability gebruiken. Deze ability wordt opgeladen door groene tiles met een hart erop te matchen. Elke match vult de ability verder op. Zodra de Heal ability volledig is opgeladen, wordt de heal move vrijgespeeld en kan de speler deze activeren via de bijbehorende knop in de UI.
+
+Wanneer de speler de heal move gebruikt, krijgt de speler health terug en wordt de healthbar weer verhoogd. Hierdoor kan de speler langer overleven en strategisch omgaan met de aanvallen van de enemy.
+
 
 ### Flowchart
 
