@@ -187,6 +187,8 @@ flowchart TD
 
 De Tiles vallen naar beneden als er onder die tiles een Match worden gemaakt en als die tiles kapot worden gemaakt. Ze vallen in een vorm van een smooth fall dat berekent wordt door een begin en eindpunt wordt berekent en dat hij dan met een delay naar beneden gaat vallen. ze kunnen niet overlappen met een tile die onder hun zit.
 
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/TIleGravity.png" width="75%">
+
 ## 8. Turn Based Rounds
 
 De game speelt zich in turns af waarin je in een round 5 moves heb om iets te doen binnen in je turn. Als de turn voorbij is. Is het de enemies beurt om aan te vallen. Alle progress die je maakt op abilities hou je vast wanneer de turn voorbij is zodat je met techniek moet spelen. Enemy damage is iets van randomized van 1 tot 5 damage. 
@@ -247,6 +249,11 @@ Door de gele tiles met een cirkel erop te matchen, wordt de Special Attack abili
 ## 12. Tile PowerUp Slider
 
 De speler heeft een PowerUp Slider die oplaadt naarmate er matches worden gemaakt. Wanneer de slider vol is, kan de speler een speciale move activeren via een knop of slider in de HUD. De Block Slider werkt op dezelfde manier en vermindert de schade van de boss wanneer hij vol is.
+
+## Bomb
+De bom zou vrij simpel moeten werken als je hem vastpakt en begint te slepen komt er een visuele indicatie dat je naar de grid moet bewegen. Wanneer je de bom hebt gesleept naar de grid verwijdert hij een 3x3 gebied dat daarna opnieuw wordt opgevuld. Als je hem hebt losgelaten gaat de bom terug naar zijn plek op de UI of hij wordt uit gezet, omdat je dan geen bom meer kan gebruiken.
+
+<img src="https://github.com/TheGingino/ExamenGame/blob/Develop/WikiResources/Gino/BombLogic.png" width="70%">
 
 
 ## 13. Screens
