@@ -2,7 +2,7 @@
 ## Info
 We hebben 12 Usertests beschikbaar om te zien op deze pagina waar er een paar gekozen zijn waar wij dachten dat er wat belangrijkere info uit kwam. daar onder hebben we een tabel staan waar we alle informatie hebben neergezet. het is verdeelt in feedback over de features, art en algemene feedback.
 
-##Belangrijke tests die gedaan zijn: 
+## Belangrijke tests die gedaan zijn: 
 * [Usertest met met Zico](https://www.youtube.com/watch?v=I3PYXVgGHWc&list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288&index=3&pp=iAQBsAgC)
 * [Usertest met Safwan](https://www.youtube.com/watch?v=Z4RGjHHrmfM&list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288&index=6&pp=iAQB0gcJCQYLAYcqIYzvsAgC)
 * [Usertest met Phoenix](https://www.youtube.com/watch?v=g-rb7ff8zpM&list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288&index=7&pp=iAQBsAgC)
