@@ -1077,7 +1077,10 @@ PlayerHealth --> ImageFader : shows damage effect
 ```
 
 ## Player Shield
-De speler kan een shield ability gebruiken. Hierdoor kan de speler extra damage absorberen. Dat werkt als volgt.
+De speler kan een Shield ability gebruiken om zichzelf te beschermen tegen aanvallen van de enemy. De ability wordt opgeladen door blauwe tiles met een schild erop te matchen. Zodra de ability volledig is opgeladen, kan de speler de shield move activeren via de knop in de UI.
+
+Wanneer het shield actief is, kan het maximaal 5 damage absorberen. Damage wordt eerst door het shield opgevangen voordat de speler health verliest.
+
 
 ### Flowchart
 
