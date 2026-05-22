@@ -725,7 +725,7 @@ Niet meer zo veel rondlopen.
 Mensen rond onze tafel. Als het er te veel zijn, weg sturen.
 
 ## Retrospective 2:
-DO:
+Ging goed:
 Hard werken. Lekker bezig.
 Werktempo volhouden.
 Documentatie bijhouden.
@@ -733,7 +733,7 @@ Git wikki bijhouden.
 Veel gedaan in verhouding met andere teams.
 
 
-Start Doing:
+Kan beter:
 Minder Yappen met de tafel achter ons. Elkaar er op aanspreken.
 Meer usertesten. Ook binnen het team.
 Trello bijhouden.
@@ -741,12 +741,12 @@ Meer optijd zijn.
 Verslapen geen excuus om niet te komen.
 Meer documentatie.
 
-Don't:
+Niet meer doen:
 Mensen afleiden door te veel te praten met anderen. 
 Zeggen dat we kunnen praten en werken te gelijk, dat is niet waar.
 
 ## Retrospective 3
-DO: 
+Ging goed: 
 Good timing on documentation. 
 Great team flow. 
 Polishing Touches were perfect.
@@ -755,13 +755,13 @@ Taakverdeling was goed.
 Mooi eindproduct gemaakt. 
 Presentatie ging soepel
 
-Start doing:
+Kan beter:
 Communicatie tussen Art en Dev. 
 Betere Communicatie tussen thuis en school.
 Regelmatig updates sturen wanneer je thuis werkt.  
 Eerder Documenteren
 
-DON'T: 
+Niet meer doen: 
 Doner Donderdag 
 Veel laat zijn, kon beter
 Wanneer je thuis zit geen contact
