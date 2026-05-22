@@ -857,9 +857,10 @@ EnemyHealth --> GameEndManager : triggers win state
 De speler heeft meerdere abilities. Hier leggen we uit hoe deze allemaal in elkaar zitten.
 
 ## Player Attack
-De speler kan de enemy aanvallen met een standaard aanval. Om deze aanval te gebruiken, moet de speler eerst rode tiles met een zwaard erop matchen. Elke match laadt de Attack ability verder op. Zodra de ability volledig is opgeladen, wordt de attack move vrijgespeeld en kan de speler deze activeren via de knop in de UI.
+De speler kan de enemy aanvallen met twee verschillende aanvallen: een standaard aanval en een special attack. Beide abilities moeten eerst worden opgeladen door matches te maken met de juiste tiles. Zodra een ability volledig is opgeladen, kan de speler deze activeren via de bijbehorende knop in de UI.
 
-Wanneer de speler de attack move gebruikt, ontvangt de enemy 5 damage. Deze damage wordt verwerkt in het enemy health systeem, waarna de healthbar van de enemy omlaag gaat. Hierdoor krijgt de speler direct visuele feedback dat de aanval succesvol geraakt heeft.
+Een standaard aanval doet 5 damage aan de enemy en kan meerdere keren gebruikt worden tijdens een level. De special attack is krachtiger en doet 10 damage, maar kan slechts één keer gebruikt worden. Wanneer een aanval wordt uitgevoerd, ontvangt de enemy damage en gaat de healthbar omlaag. Hierdoor krijgt de speler direct feedback op de impact van de aanval.
+
 
 
 ### Flowchart
