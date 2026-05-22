@@ -1,10 +1,14 @@
 # De vragen met feedback
+## Info
+We hebben 12 Usertests beschikbaar om te zien op deze pagina waar er een paar gekozen zijn waar wij dachten dat er wat belangrijkere info uit kwam. daar onder hebben we een tabel staan waar we alle informatie hebben neergezet. het is verdeelt in feedback over de features, art en algemene feedback.
 
-Belangrijke tests die gedaan zijn: 
+##Belangrijke tests die gedaan zijn: 
 * [Usertest met met Zico](https://www.youtube.com/watch?v=I3PYXVgGHWc&list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288&index=3&pp=iAQBsAgC)
 * [Usertest met Safwan](https://www.youtube.com/watch?v=Z4RGjHHrmfM&list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288&index=6&pp=iAQB0gcJCQYLAYcqIYzvsAgC)
 * [Usertest met Phoenix](https://www.youtube.com/watch?v=g-rb7ff8zpM&list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288&index=7&pp=iAQBsAgC)
 * [Usertest met Rafael](https://www.youtube.com/watch?v=_ddyN7Nx02I)
+
+De rest van de videos staan helemaal onder aan. er is een playlist en 2 andere links met 2 andere usertests die gedaan zijn.
 
 
 # Usertest Feedback
@@ -137,6 +141,6 @@ Voor de usertests hebben wij meerdere mensen onze game laten spelen om te kijken
 
 
 Link naar alle videos:
-[Usertest playlist](https://www.youtube.com/playlist?list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288)
-[Rafael video](https://www.youtube.com/watch?v=_ddyN7Nx02I)
-[random persoon video](https://www.youtube.com/watch?v=mlOZCdqN20Y)
+* [Usertest playlist](https://www.youtube.com/playlist?list=PLIFwk173oDoq-qt5FDef_8EpLGCvQo288)
+* [Rafael video](https://www.youtube.com/watch?v=_ddyN7Nx02I)
+* [random persoon video](https://www.youtube.com/watch?v=mlOZCdqN20Y)
