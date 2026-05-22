@@ -222,6 +222,12 @@ Maak matches, verzamel ability charges en versla de enemy
 ### Attack
 De vijand valt de speler aan na elke 5 zetten. De schade wordt willekeurig bepaald en ligt tussen de 1 en 5 damage. Lagere damagewaarden hebben hierbij een grotere kans om gerold te worden.
 
+
+
+<img width="1200" height="900" alt="EnemyDamage" src="https://github.com/user-attachments/assets/f0b04c47-e9f3-4098-afc4-d8a8f34ce37e" />
+
+
+
 ### Health
 De enemy heeft een eigen healthbar. De speler kan de enemy aanvallen met een normale attack of een special attack. Wanneer de speler een ability gebruikt, gaat de healthbar van de enemy omlaag. Zodra de healthbar leeg is, gaat de enemy dood en wint de speler het level.
 
