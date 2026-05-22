@@ -1187,59 +1187,58 @@ Het "Turn-based" system is heel direct. Je hebt 5 zetten om te doen wat je wilt 
 
 ```mermaid
 flowchart TD
-    START([Game Start]) --> SPT["StartPlayerTurn()
-    • playerTurn = true
-    • _currentSwaps = 0
-    • SetInputState(true)
-    • OnPlayerTurnStart.Invoke()
-    • ShowTurnImage(isPlayer: true)
-    • UpdateSwapUI()"]
 
-    SPT --> WAIT[Wait for player input]
+    A[Game Starts] --> B["GameEndManager.Start()"]
+    B --> C[Time.timeScale = 1]
+    B --> D[Hide End Screen]
 
-    WAIT --> RS[s13]
+    E[Gameplay Running] --> F{Win or Lose?}
 
-    RS -->|s17| WAIT
-    RS -->|s18| INC["_currentSwaps++
-    UpdateSwapUI()"]
+    F -->|Win| G["TriggerWin()"]
+    F -->|Lose| H["TriggerLose()"]
 
-    INC --> CHECK[s14]
+    G --> I[Play Win SFX]
+    G --> J[Set State = WIN]
+    G --> K["HandleEndState()"]
 
-    CHECK -->|s19| WAIT
-    CHECK -->|s20| EPT["EndPlayerTurn()
-    • playerTurn = false
-    • SetInputState(false)
-    • OnEnemyTurnStart.Invoke()
-    • ShowTurnImage(isPlayer: false)
-    • StartCoroutine(EnemyTurnCoroutine)"]
+    H --> L[Play Lose SFX]
+    H --> M[Set State = LOSE]
+    H --> K["HandleEndState()"]
 
-    EPT --> W1["⏱ WaitForSeconds(0.5s)"]
-    W1 --> OET["OnEnemyTurn.Invoke()
-    (enemy logic runs here)"]
-    OET --> W2["⏱ WaitForSeconds(2.5s)"]
-    W2 --> SPT
+    K --> N["DisableGameplay()"]
+    N --> O[Time.timeScale = 0]
+    N --> P[Disable SwapTiles Input]
 
-    subgraph UI ["UI / Fade System"]
-        SHW["ShowTurnImage(isPlayer)
-        stops active fade coroutine"]
-        SHW --> FTI["FadeTurnIndicator()
-        fade out current indicator
-        fade in next indicator
-        fade out next indicator"]
-        SHW --> FD["Fade()
-        lerp CanvasGroup.alpha
-        over _fadeDuration (0.5s)
-        SetActive(false) at α = 0"]
-    end
+    K --> Q[Show End Screen]
 
-    EPT -.->|triggers| SHW
-    SPT -.->|triggers| SHW
-``` 
+    Q --> R{Current State}
 
-## Tutorial 
-The Tutorial is a Tutorial not a lot to explain about. Three buttons those being: Next, Previous and Skip. Next and previous to scroll through the tutorial and Skip to click it away instantly.
+    R -->|WIN| S[Set Text: You Win!]
+    S --> T[Invoke OnWin Event]
+    S --> U[Button Text = Continue]
 
-De Tutorial is een tutorial. 3 Knoppen voor de volgende pagina (Next), de vorige pagina (Previous) of het te skippen (Skip). Next en Previous zijn om door de tutorial heen te gaan en het te lezen. Wanneer je op het einde en je drukt op next gaat de tutorial weg. 
+    R -->|LOSE| V[Set Text: You Lost]
+    V --> W[Invoke OnLose Event]
+    V --> X[Button Text = Retry]
 
-## Win/Lose Conditions and screen
-Het Win/Lose Condition checkt elke keer of dat er iemand aanvalt. Het checkt of de damage die er wordt gedaan mij of de Enemy minder dan 0 HP over heeft en zo ja opent het scherm, speelt er een geluidje af en laat het scherm zien of je heb gefaalt of heb gewonnen met de knoppen die mee veranderen. Continue/Retry is een voorbeeld hiervan. "Continue" voor Winnen en "Retry" voor verliezen. 
+    %% EndScreenUI
+
+    Q --> Y[EndScreenUI Enabled]
+    Y --> Z["OnEnable()"]
+    Z --> AA["OnPrimaryButtonPressed()"]
+
+    AA --> AB{Game State?}
+
+    AB -->|WIN| AC["HandleWinAction()"]
+    AC --> AD[Time.timeScale = 1]
+    AC --> AE[Load Scene: LevelSelector]
+
+    AB -->|LOSE| AF["HandleLoseAction()"]
+    AF --> AG[Time.timeScale = 1]
+    AF --> AH[Reload Current Scene]
+
+    %% Main Menu Path
+
+    Y --> AI[Main Menu Button]
+    AI --> AJ[Load Scene: StartScreen]
+```
