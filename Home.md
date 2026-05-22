@@ -1,5 +1,10 @@
 Welcome to  the Bio-Breach Wiki. :D 
 
+## Gameplay video
+
+[Link naar gameplay video](https://youtube.com/shorts/9PFY-KIGS2A?feature=share)
+
+## Links
 | Links | Description |
 | ---------|----------|
 | [Code Convention](https://github.com/TheGingino/ExamenGame/wiki/Code-Conventions) | Alle Code Conventions voor dit project |
